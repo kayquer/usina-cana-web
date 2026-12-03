@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Se usar este material, cite-o assim."
+title: "Da usina de cana e açúcar até você: como a cana vira açúcar, etanol e energia em 3D (depois da porteira)"
+type: software
+authors:
+  - family-names: Rotondo
+    given-names: Kayque
+date-released: 2026-12-03
+url: "https://kkyqr.itch.io/usina-cana"
+repository-code: "https://github.com/kayquer/usina-cana-web"
+abstract: "Maquete 3D interativa de uma usina de cana-de-açúcar para estudantes de 10 a 16 anos: como a cana vira açúcar, etanol e energia elétrica, a sala de controle, a logística até o consumidor e o agronegócio depois da porteira."
+keywords:
+  - usina de cana
+  - açúcar
+  - etanol
+  - cogeração
+  - bioeletricidade
+  - depois da porteira
+  - agronegócio
+  - educação
+  - modelo 3D

@@ -1,0 +1,964 @@
+<title>Da usina de cana e açúcar até você: como a cana vira açúcar, etanol e energia em 3D (depois da porteira)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Maquete 3D interativa de uma usina de cana-de-açúcar para estudantes de 10 a 16 anos: como a cana vira açúcar, etanol e energia elétrica, a sala de controle, a logística até o consumidor e o agronegócio depois da porteira (Davis e Goldberg, 1957; Batalha; Araújo, 2018).">
+<meta name="keywords" content="usina de cana, usina de açúcar e etanol, como é feito o açúcar, como é feito o etanol, moenda, cogeração, bioeletricidade, bagaço, depois da porteira, agronegócio, cadeia produtiva da cana-de-açúcar, modelo 3D, educação">
+<link rel="canonical" href="https://kkyqr.itch.io/usina-cana">
+<meta property="og:url" content="https://kkyqr.itch.io/usina-cana">
+<meta property="og:title" content="Da usina de cana e açúcar até você: açúcar, etanol e energia em 3D">
+<meta property="og:description" content="Gire, desmonte e opere uma usina de cana em 3D. Veja como a cana vira açúcar, etanol e energia e como eles chegam até você: o agronegócio depois da porteira.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Da usina de cana e açúcar até você: como a cana vira açúcar, etanol e energia em 3D","inLanguage":"pt-BR","learningResourceType":["simulação interativa","modelo 3D"],"educationalLevel":"Ensino fundamental II e ensino médio","typicalAgeRange":"10-16","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kayque Rotondo","sameAs":["https://github.com/kayquer","https://kkyqr.itch.io"]},"datePublished":"2026-12-03","dateModified":"2026-12-03","url":"https://kkyqr.itch.io/usina-cana","sameAs":["https://github.com/kayquer/usina-cana-web"],"isPartOf":{"@type":"CreativeWorkSeries","name":"Cana-de-açúcar em 3D"},"about":["usina de cana-de-açúcar","fabricação de açúcar","produção de etanol","cogeração e bioeletricidade","logística do açúcar e do etanol","agronegócio","depois da porteira"],"teaches":["como a usina transforma a cana em açúcar, etanol e energia elétrica","como a usina decide a divisão entre açúcar e etanol","como açúcar, etanol e energia chegam ao consumidor","o segmento depois da porteira do agronegócio"],"citation":["DAVIS, J. H.; GOLDBERG, R. A. A concept of agribusiness. Boston: Harvard University, 1957.","BATALHA, M. O. (coord.). Gestão agroindustrial. São Paulo: Atlas.","ARAÚJO, M. J. Fundamentos de agronegócios. 5. ed. São Paulo: Atlas, 2018."]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, aprendizado para 10 a 16 anos: curioso, direto, sem infantilizar
+   IDEA a colhedora no canavial em plena safra; a página age como um "raio-x" de oficina que desmonta a máquina peça por peça
+   PICTURE o modelo 3D trabalhando no canavial (cana entrando, toletes subindo, palha voando), que explode e corta ao meio
+   COLOUR fundo branco, tinta verde-escura, verde-cana dominante, terra roxa de apoio, laranja de máquina como destaque
+   TYPE Fredoka (títulos) + Nunito (texto)
+   LAYOUT laptop: título curto no topo, 3D grande à esquerda e ficha do componente à direita; celular: título, 3D, controles, ficha */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1810);--ink:light-dark(#13241a,#e6f0e7);--mute:light-dark(#4d6253,#a9bcae);--cana:light-dark(#2c8a3c,#5cc46e);--cana2:light-dark(#e5f3e3,#163221);--terra:light-dark(#9a431a,#e08a5a);--lar:#f08c00;--painel:light-dark(#f4f8f2,#13221a);--linha:light-dark(#d3e1d0,#284032)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--lar);outline-offset:2px}
+.btn-tour.pulsa{animation:pulsa 1.6s ease-in-out 4}
+@keyframes pulsa{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--lar) 35%,transparent)}}
+@media(prefers-reduced-motion:reduce){.btn-tour.pulsa{animation:none}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:600}
+h3{font-size:22px;font-weight:600}
+.band{padding-block:clamp(24px,3.5vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+.topo{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;padding-bottom:16px}
+.topo p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.versao{display:flex;gap:6px;background:var(--painel);border:1px solid var(--linha);border-radius:999px;padding:4px}
+.versao button,.modos button{font:700 15px Nunito,sans-serif;border:0;border-radius:999px;padding:10px 16px;min-height:44px;background:transparent;color:var(--ink);cursor:pointer}
+.versao button[aria-pressed=true],.modos button[aria-pressed=true]{background:var(--cana);color:#fff}
+.versao button:disabled{opacity:.45;cursor:not-allowed}
+.palco{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:stretch}
+.vis{position:relative;border-radius:22px;overflow:hidden;background:#cfe6f6;min-height:min(72svh,700px);border:1px solid var(--linha)}
+.vis:fullscreen,.vis.cheia{border-radius:0;border:0;min-height:0;width:100%;height:100%}
+.vis.cheia{position:fixed;inset:0;z-index:1000;height:100dvh}
+body.tem-cheia{overflow:hidden}
+.vis canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;filter:saturate(1.16) contrast(1.05)}
+.rotulos,.barra,.dica,.carga{z-index:2}
+.vis::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(10,20,15,.22) 100%)}
+.carga{position:absolute;inset:0;display:grid;place-items:center;font:600 18px Fredoka,sans-serif;color:#13241a;background:linear-gradient(#bfe0f6,#eaf5fb)}
+.carga span{display:block;width:220px;height:10px;border-radius:9px;background:#fff;margin-top:10px;overflow:hidden}
+.carga i{display:block;height:100%;width:0;background:var(--lar);transition:width .2s}
+.rotulos{position:absolute;inset:0;pointer-events:none}
+.rot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;font:700 13px Nunito,sans-serif;background:rgba(255,255,255,.92);color:#13241a;border:2px solid #13241a;border-radius:999px;padding:4px 10px;white-space:nowrap;cursor:pointer}
+.rot.on{background:var(--lar);border-color:var(--lar);color:#fff}
+.barra{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+.modos{display:flex;gap:4px;background:rgba(255,255,255,.94);border-radius:999px;padding:4px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.modos button{color:#13241a}
+.ctl{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);color:#13241a;border-radius:999px;padding:6px 14px;min-height:44px;font:700 14px Nunito,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.ctl input[type=range]{width:110px;accent-color:var(--lar)}
+.icone{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#13241a;font:700 18px Nunito;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.hud{position:absolute;inset:0;z-index:2;pointer-events:none;color:#13241a;font-family:Nunito,sans-serif}
+.hud-painel{position:absolute;left:12px;top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;width:min(310px,calc(100% - 24px));background:rgba(255,255,255,.93);border-radius:16px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.15);pointer-events:auto}
+.hud-painel small{display:block;font:700 12px Nunito,sans-serif;color:#4b5a50}
+.hud-painel b{font:600 19px Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.hud-tb,.hud-ajuda,.hud-painel .btn{grid-column:1/-1}
+.tb{display:block;height:10px;border-radius:9px;background:#e3e7e4;overflow:hidden;margin:3px 0}.tb i{display:block;height:100%;width:0;background:#2c8a3c;transition:width .2s}
+.hud-ajuda{margin:0;font:600 12px Nunito,sans-serif;color:#4b5a50}
+.hud-painel .btn{min-height:36px;padding:6px 12px;font-size:14px}
+.hud-alinha{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.93);border-radius:12px;padding:6px 12px;text-align:center;font:700 12px Nunito,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hud-alinha span{display:block;position:relative;width:150px;height:12px;margin-top:4px;border-radius:9px;background:linear-gradient(90deg,#f0b9a6,#fff 38%,#a9dba0 44% 56%,#fff 62%,#f0b9a6)}
+.hud-alinha i{position:absolute;top:-3px;left:50%;width:6px;height:18px;margin-left:-3px;border-radius:3px;background:#2c8a3c;border:2px solid #13241a}
+.console{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);width:min(760px,calc(100% - 16px));pointer-events:auto;user-select:none;-webkit-user-select:none;color:#e8eee9}
+.console-msg{margin:0 auto 6px;width:fit-content;max-width:100%;background:rgba(255,255,255,.94);color:#13241a;border-radius:12px;padding:6px 14px;font:700 13px/1.3 Nunito,sans-serif;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.console-msg:empty{display:none}
+.console-corpo{display:flex;align-items:stretch;gap:8px;background:linear-gradient(#3a403c,#1d211e 60%,#151816);border:1px solid #0b0d0c;border-radius:20px 20px 14px 14px;padding:8px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 18px rgba(0,0,0,.35)}
+.mostradores{flex:1;display:flex;justify-content:center;align-items:flex-end;gap:6px;min-width:0}
+.mostrador{position:relative;flex:0 1 112px;min-width:0}
+.mostrador svg{display:block;width:100%;height:auto}
+.mostrador.peq{flex-basis:86px}
+.mostrador .ag{transition:transform .12s linear}
+.alavanca{flex:0 0 84px;display:flex;flex-direction:column;align-items:center;gap:2px;touch-action:none;cursor:grab}
+.alavanca:active{cursor:grabbing}
+.alavanca small{font:800 10px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#b9c4bc}
+.alavanca svg{display:block;width:100%;height:auto;flex:1}
+.alavanca:focus-visible{outline:3px solid #f08c00;outline-offset:2px;border-radius:12px}
+.dirigindo #ctlVel,.dirigindo #play,.dirigindo .dica{display:none}
+@media(max-width:760px){.hud-painel{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;padding:8px 10px}.hud-painel b{font-size:15px}.hud-ajuda{display:none}
+ .console{bottom:108px;width:calc(100% - 12px)}.console-corpo{gap:4px;padding:6px}.mostrador.peq{display:none}.alavanca{flex-basis:54px}.console-msg{font-size:12px;padding:5px 10px}
+ .hud-alinha{top:auto;bottom:262px;left:12px;transform:none}
+ .hud-painel .btn{min-height:32px;font-size:13px}
+ .vis.dirigindo{min-height:86svh}.modos button{padding:8px 9px;font-size:14px;white-space:nowrap}}
+.dica{position:absolute;left:12px;top:12px;background:rgba(19,36,26,.82);color:#fff;font:600 14px Nunito;border-radius:12px;padding:8px 12px;max-width:min(420px,80%)}
+.ficha{background:var(--painel);border:1px solid var(--linha);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:min(72svh,700px)}
+.ficha .etq{display:inline-block;align-self:flex-start;background:var(--cana2);color:var(--cana);font:800 13px Nunito;border-radius:999px;padding:4px 10px}
+.ficha p{margin:0}
+.ficha h4{margin:4px 0 0;font:700 15px Nunito;color:var(--terra)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px}
+.nums div{background:var(--bg);border:1px solid var(--linha);border-radius:14px;padding:8px 10px}
+.nums b{display:block;font:600 20px Fredoka,sans-serif;color:var(--ink)}
+.nums small{color:var(--mute);font-size:13px}
+.curio{background:color-mix(in srgb,var(--lar) 14%,var(--bg));border-radius:14px;padding:10px 12px}
+.nav{display:flex;gap:8px;margin-top:auto}
+.nav button,.btn{font:700 15px Nunito;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.nav button:hover,.btn:hover{background:var(--cana2)}
+.lista{display:flex;flex-wrap:wrap;gap:6px}
+.lista button{font:700 13px Nunito;border:1px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 10px;min-height:36px;cursor:pointer}
+.lista button.on{background:var(--lar);border-color:var(--lar);color:#fff}
+.caminho{background:var(--cana2)}
+.cam-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
+.esq{background:var(--bg);border-radius:22px;border:1px solid var(--linha);padding:12px;position:sticky;top:12px}
+.esq svg{width:100%;height:auto;display:block}
+.esq .leg{font-size:14px;color:var(--mute);margin:6px 4px 0}
+.etapas{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.etapas li button{width:100%;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--bg);border:2px solid transparent;border-radius:18px;padding:12px;cursor:pointer;color:var(--ink);font:inherit}
+.etapas li button:hover{border-color:var(--linha)}
+.etapas li button[aria-current=true]{border-color:var(--lar)}
+.etapas .n{width:44px;height:44px;border-radius:50%;background:var(--cana);color:#fff;display:grid;place-items:center;font:700 20px Fredoka}
+.etapas img{width:96px;height:96px;border-radius:14px;object-fit:cover}
+@media(max-width:520px){.etapas img{width:72px;height:72px}}
+.etapas b{font:600 19px Fredoka,sans-serif;display:block}
+.etapas span{color:var(--mute);font-size:15px}
+.quiz-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+.q{background:var(--painel);border:1px solid var(--linha);border-radius:22px;padding:20px}
+.q .pg{font:600 22px Fredoka,sans-serif;margin:6px 0 14px}
+.ops{display:grid;gap:8px}
+.ops button{text-align:left;font:600 16px Nunito;border:2px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:48px;cursor:pointer}
+.ops button.certa{border-color:var(--cana);background:var(--cana2)}
+.ops button.errada{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--bg))}
+.fb{margin:12px 0 0;min-height:3em}
+.medalha{display:flex;gap:14px;align-items:center}
+.medalha img{width:120px;height:120px;object-fit:contain}
+.placar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.placar i{width:22px;height:22px;border-radius:50%;background:var(--linha);display:inline-block}
+.placar i.ok{background:var(--cana)}.placar i.x{background:var(--terra)}
+.fatos{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.fatos li{background:var(--painel);border-left:6px solid var(--lar);border-radius:12px;padding:12px 14px}
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:18px}
+.comp-grid>div{background:var(--painel);border:1px solid var(--linha);border-radius:22px;padding:16px}
+.comp-grid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;margin-bottom:10px}
+.comp-grid p{margin:6px 0 0;color:var(--mute)}
+.glos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:18px}
+.glos div{border:1px solid var(--linha);border-radius:16px;padding:12px 14px}
+.glos b{font:600 18px Fredoka,sans-serif;color:var(--cana)}
+.glos p{margin:4px 0 0}
+footer{border-top:1px solid var(--linha)}
+footer ul{padding-left:18px;columns:2 280px;margin:10px 0 0}
+footer li{margin-bottom:6px;overflow-wrap:anywhere}
+footer a{color:var(--cana)}
+.peq{color:var(--mute);font-size:14px}
+.cad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.seg{border-radius:22px;padding:14px;border:1px solid var(--linha);background:var(--painel);display:flex;flex-direction:column;gap:8px}
+.seg.dentro{background:var(--cana2);border-color:color-mix(in srgb,var(--cana) 40%,var(--linha))}
+.seg img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:14px;display:block}
+.seg h3{font-size:20px}.seg h3 small{display:block;font:700 13px Nunito;color:var(--mute);letter-spacing:0;margin-top:2px}
+.seg button{text-align:left;font:700 15px Nunito;border:2px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;min-height:44px;cursor:pointer}
+.seg button:hover{border-color:var(--cana)}
+.seg button[aria-pressed=true]{border-color:var(--lar);background:color-mix(in srgb,var(--lar) 12%,var(--bg))}
+.seg button .aqui{display:inline-block;margin-left:6px;background:var(--lar);color:#fff;font:800 11px Nunito;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.fluxos{display:grid;gap:6px;margin-top:12px;font:700 14px Nunito}
+.fluxos span{border-radius:999px;padding:6px 14px}
+.fluxos .ida{background:color-mix(in srgb,var(--lar) 16%,var(--bg));justify-self:start}
+.fluxos .vem{background:color-mix(in srgb,var(--cana) 16%,var(--bg));justify-self:end;text-align:right}
+.cad-info{margin-top:12px;min-height:3.2em;border-left:6px solid var(--lar);background:var(--painel);border-radius:12px;padding:14px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;align-items:start}
+.cad-info>img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block}
+.cad-info h4{margin:12px 0 6px;font:700 15px Nunito;color:var(--terra)}
+.cad-num{display:flex;gap:12px;align-items:center;margin-top:12px;background:var(--bg);border:1px solid var(--linha);border-radius:14px;padding:10px 12px}
+.cad-num b{font:600 24px Fredoka,sans-serif;color:var(--ink);white-space:nowrap}.cad-num span{font-size:14px;color:var(--mute)}
+.quem{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.quem li{background:var(--cana2);color:var(--cana);font:800 13px Nunito;border-radius:999px;padding:4px 10px}
+@media(max-width:700px){.cad-info{grid-template-columns:1fr}}
+.cad-info p{margin:4px 0 0}
+.volta{margin-top:18px}
+.autores{margin-top:14px;max-width:80ch;background:var(--painel);border:1px solid var(--linha);border-radius:18px;padding:12px 18px}
+.autores summary{cursor:pointer;font:600 18px Fredoka,sans-serif;color:var(--cana);min-height:32px;display:flex;align-items:center}
+.autores blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid var(--lar);font-style:italic}
+.autores cite{display:block;margin-top:6px;font-style:normal;font-size:.85em;color:var(--mute)}
+.autores-lista{margin:8px 0 4px;padding-left:20px;display:grid;gap:6px}
+.volta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:10px}
+.volta-grid div{border:1px dashed var(--cana);border-radius:16px;padding:10px 14px}
+.volta-grid b{font:600 18px Fredoka,sans-serif;color:var(--cana)}.volta-grid p{margin:4px 0 0}
+.cad-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.cad-cards article{background:var(--painel);border:1px solid var(--linha);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.cad-cards article p{margin:0}
+.cad-cards .etq{align-self:flex-start;background:var(--cana2);color:var(--cana);font:800 13px Nunito;border-radius:999px;padding:4px 10px}
+.relogio{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--lar);display:grid;gap:10px}
+.relogio li{position:relative}.relogio li::before{content:"";position:absolute;left:-26px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--lar)}
+.relogio b{display:block;font:600 17px Fredoka,sans-serif}
+.mix{display:grid;gap:6px;font-weight:700}.mix input{width:100%;accent-color:var(--lar)}.mix output{color:var(--lar)}
+.barras{display:grid;gap:8px}
+.barras div{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:8px;align-items:center;font-weight:700}
+.barras i{height:14px;border-radius:9px;background:var(--linha);overflow:hidden}
+.barras em{display:block;height:100%;border-radius:9px;transition:width .25s}
+.barras b{font:600 17px Fredoka,sans-serif;min-width:5.5em;text-align:right}
+#bA{background:var(--lar)}#bE{background:var(--cana)}
+.cal{display:grid;grid-template-columns:78px repeat(12,minmax(0,1fr));gap:3px;align-items:center;font-size:13px}
+.cal b{text-align:center;color:var(--mute)}.cal span{font-weight:700}
+.cal i,.cal-leg{display:block;height:18px;border-radius:5px;background:var(--linha)}
+.cal i.s,.cal-leg{background:var(--cana)}
+.cal-leg{display:inline-block;width:18px;vertical-align:-3px}
+@media(max-width:820px){.cad{grid-template-columns:minmax(0,1fr)}.fluxos .vem{justify-self:start;text-align:left}}
+@media(max-width:1020px){.palco{grid-template-columns:minmax(0,1fr)}.ficha{max-height:none}.cam-grid,.quiz-grid{grid-template-columns:minmax(0,1fr)}.esq{position:static}}
+@media(max-width:600px){.vis{min-height:62svh}.ctl input[type=range]{width:80px}.modos button{padding:10px 11px}.dica{display:none}}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn-tour{font:800 15px Nunito,sans-serif;border:0;border-radius:999px;padding:12px 18px;min-height:44px;background:var(--lar);color:#1a1205;cursor:pointer}
+.btn-tour:hover{filter:brightness(1.08)}
+.icone.som{background:var(--painel);color:var(--ink);border:1px solid var(--linha);box-shadow:none}
+.tour{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:2px solid var(--lar);border-radius:22px;padding:16px;display:grid;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.tour img{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:14px}
+.tour h3{margin:2px 0 4px}.tour p{margin:0}
+.tour-nav{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.btn.prim{background:var(--lar);border-color:var(--lar);color:#1a1205}
+.tour-alvo{position:relative;z-index:50;box-shadow:0 0 0 4px var(--lar),0 0 0 9999px rgba(5,12,8,.55)!important;border-radius:22px}
+@media(prefers-reduced-motion:reduce){.esq .fluxo{animation:none!important}}
+/* ---- usina ---- */
+.ponte{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px;background:var(--cana2);border:1px solid var(--linha);border-radius:18px;padding:12px 16px}
+.ponte p{margin:0;flex:1 1 280px}
+.ponte a{font:700 15px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--cana);border-radius:999px;padding:8px 16px;text-decoration:none;white-space:nowrap}
+.ponte a:hover{border-color:var(--lar)}
+.mapa-box{margin-top:18px;background:var(--painel);border:1px solid var(--linha);border-radius:22px;padding:10px}
+.mapa-box svg{display:block;width:100%;height:auto}
+.mapa-box .no{cursor:pointer}
+.mapa-box .no:focus{outline:none}.mapa-box .no:focus-visible circle{stroke:var(--lar);stroke-width:5}
+.mapa-box .no.on circle{stroke:var(--lar);stroke-width:5}
+.mapa-leg{display:flex;gap:14px;flex-wrap:wrap;margin:6px 8px 2px;font:700 13px Nunito,sans-serif;color:var(--mute)}
+.mapa-leg i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.seg.acucar{background:color-mix(in srgb,#f2c12e 10%,var(--painel))}
+.seg.etanol{background:color-mix(in srgb,#3a8cf0 10%,var(--painel))}
+.seg.energia{background:color-mix(in srgb,#ffd400 12%,var(--painel))}
+.so-estreito{display:none}
+@media(max-width:760px){.so-largo{display:none}.so-estreito{display:inline}#gPr{display:none}.console .alavanca{flex-basis:46px}.console .mostrador{flex-basis:100px}}
+.precos{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:700 12px Nunito,sans-serif;color:#4b5a50}
+.precos b{font:600 15px Fredoka,sans-serif;color:#13241a}
+.precos .seta-s{color:#2f9e52}.precos .seta-d{color:#dd4f35}
+.precos .comp{background:#fff3d6;border-radius:999px;padding:2px 10px;color:#7a4300}
+.hud-painel.ctl{grid-template-columns:repeat(3,minmax(0,1fr));width:min(420px,calc(100% - 24px))}
+@media(max-width:760px){.hud-painel.ctl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+
+<header class="band" style="padding-bottom:0">
+ <div class="wrap topo">
+  <div>
+   <h1>Da usina de cana e açúcar até você</h1>
+   <p>Gire, desmonte e opere uma usina de cana em 3D. Veja como a cana vira açúcar, etanol e energia elétrica e como eles chegam até a sua casa: o agronegócio depois da porteira.</p>
+  </div>
+  <div class="acoes">
+   <button class="btn-tour" id="tourBtn">▶ Passeio com o narrador</button>
+   <button class="icone som" id="somBtn" aria-pressed="true" aria-label="Som ligado">🔊</button>
+  </div>
+ </div>
+</header>
+<div class="tour" id="tour" hidden role="dialog" aria-live="polite" aria-label="Passeio guiado">
+ <img id="tourImg" alt="" hidden>
+ <div class="tour-txt"><span class="peq" id="tourN"></span><h3 id="tourT"></h3><p id="tourP"></p></div>
+ <div class="tour-nav"><button class="btn" id="tourSair">Sair</button><button class="btn" id="tourVolta">Voltar</button><button class="btn prim" id="tourProx">Próximo</button></div>
+</div>
+
+<section class="band" style="padding-top:8px">
+ <div class="wrap palco">
+  <div class="vis" id="vis">
+   <canvas id="cv" role="img" aria-label="Maquete 3D de uma usina de cana-de-açúcar. Use a lista de partes ao lado para escolher uma parte pelo teclado."></canvas>
+   <div class="rotulos" id="rotulos"></div>
+   <div class="dica" id="dica">Arraste para girar, use a roda ou dois dedos para aproximar. Toque numa máquina para saber o que ela faz.</div>
+   <div class="barra">
+    <div class="modos" role="group" aria-label="Modo de visualização">
+     <button id="mTrab" aria-pressed="true">Trabalhando</button>
+     <button id="mExp" aria-pressed="false">Explodir</button>
+     <button id="mRx" aria-pressed="false">Raio-X</button>
+     <button id="mCtl" aria-pressed="false"><span class="so-largo">Sala de controle</span><span class="so-estreito">Controle</span></button>
+    </div>
+    <label class="ctl" id="ctlExp" hidden>Separar <input id="exp" type="range" min="0" max="1.4" step="0.01" value="1"></label>
+    <label class="ctl" id="ctlVel">Velocidade <input id="vel" type="range" min="0" max="2" step="0.05" value="1"></label>
+    <button class="icone" id="play" aria-label="Pausar">❚❚</button>
+    <button class="icone" id="reset" aria-label="Voltar a câmera">⟲</button>
+    <button class="icone" id="telaCheia" aria-label="Tela cheia" aria-pressed="false" title="Tela cheia (F)">⛶</button>
+   </div>
+   <div class="hud" id="hud" hidden>
+    <div class="hud-painel ctl" role="group" aria-label="Produção da usina">
+     <div><small>Relógio</small><b id="hRel">Dia 1, 06:00</b></div>
+     <div><small>Cana moída</small><b id="hMo">0 t</b></div>
+     <div><small>Cana perdida</small><b id="hPe">0 t</b></div>
+     <div><small>Açúcar</small><b id="hAc">0 t</b></div>
+     <div><small>Etanol</small><b id="hEt">0 m³</b></div>
+     <div><small>Energia vendida</small><b id="hEn">0 MWh</b></div>
+     <div class="hud-tb"><small>Receita (R$ de mentirinha)</small><b id="hRe">R$ 0</b></div>
+     <div class="precos" id="hPr"></div>
+     <p class="hud-ajuda">Arraste as alavancas: ritmo da moenda, divisão entre açúcar e etanol e queima de bagaço na caldeira. Teclas: W/S moenda, A/D mix, Q/E caldeira. F: tela cheia.</p>
+     <button class="btn" id="hRec">Recomeçar o turno</button>
+    </div>
+    <div class="console" role="group" aria-label="Painel da sala de controle">
+     <p class="console-msg" id="hMsg" role="status"></p>
+     <div class="console-corpo">
+      <div class="alavanca" id="alMo" tabindex="0" role="slider" aria-label="Alavanca da moenda" aria-valuemin="0" aria-valuemax="900"><small>Moenda</small><svg viewBox="0 0 80 110" aria-hidden="true"></svg></div>
+      <div class="alavanca" id="alMix" tabindex="0" role="slider" aria-label="Alavanca do mix entre açúcar e etanol" aria-valuemin="35" aria-valuemax="65"><small>Mix</small><svg viewBox="0 0 80 110" aria-hidden="true"></svg></div>
+      <div class="mostradores">
+       <div class="mostrador" id="gEsp"></div>
+       <div class="mostrador" id="gMo"></div>
+       <div class="mostrador" id="gPr"></div>
+       <div class="mostrador peq" id="gMw"></div>
+       <div class="mostrador peq" id="gBag"></div>
+      </div>
+      <div class="alavanca" id="alCal" tabindex="0" role="slider" aria-label="Alavanca da queima de bagaço na caldeira" aria-valuemin="0" aria-valuemax="100"><small>Caldeira</small><svg viewBox="0 0 80 110" aria-hidden="true"></svg></div>
+     </div>
+    </div>
+   </div>
+   <div class="carga" id="carga"><div>Montando a usina…<span><i id="barraCarga"></i></span></div></div>
+  </div>
+  <aside class="ficha" id="ficha" aria-live="polite">
+   <span class="etq">Ficha da máquina</span>
+   <h3>Escolha uma parte da usina</h3>
+   <p>Toque em qualquer máquina ou num nome abaixo. No modo Explodir, cada parte sobe e se afasta para você ver uma por uma.</p>
+   <div class="lista" id="lista"></div>
+  </aside>
+ </div>
+ <div class="wrap">
+  <div class="ponte"><p><b>A cana chegou da colhedora.</b> Antes de entrar na usina, ela foi cortada, picada e limpa no canavial, dentro da porteira. Veja essa parte na outra página da série.</p><a href="https://kkyqr.itch.io/colhedora-cana" target="_blank" rel="noopener">Colhedora de cana em 3D →</a></div>
+ </div>
+</section>
+
+<section class="band caminho" id="caminho">
+ <div class="wrap">
+  <h2>Como a cana vira açúcar, etanol e energia?</h2>
+  <p class="peq" style="margin:8px 0 0;max-width:72ch">A usina transforma a cana em 12 etapas: pesar, descarregar, preparar, moer, limpar o caldo, evaporar, cozinhar, centrifugar, fermentar, destilar, gerar energia e despachar. Cada etapa acende as máquinas no modelo 3D. A planta vista de cima mostra por onde corre cada produto.</p>
+  <div class="cam-grid">
+   <div class="esq"><svg id="esquema" viewBox="0 0 800 520" role="img" aria-label="Planta da usina vista de cima, com os canos de cada produto"></svg><p class="leg">Desenhada a partir da própria maquete. Amarelo: caldo. Âmbar: xarope e mel. Branco: vapor. Rosa: vinho. Azul: etanol. Marrom: vinhaça. Amarelo vivo: energia.</p></div>
+   <ol class="etapas" id="etapas"></ol>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="cadeia">
+ <div class="wrap">
+  <h2>Da usina até você: como açúcar, etanol e energia chegam ao consumidor?</h2>
+  <p class="peq" style="margin:8px 0 0;max-width:74ch">Depois da porteira, a usina é só o começo. O açúcar vai para o porto, para a indústria e para o mercado. O etanol vai para as bases das distribuidoras e para os postos. A energia do bagaço entra na rede e chega às casas. Toque num destino do mapa ou num elo para saber mais.</p>
+  <details class="autores">
+   <summary>O que quer dizer “depois da porteira”?</summary>
+   <p>Em 1957, dois professores da Universidade Harvard, <b>John Davis e Ray Goldberg</b>, deram nome ao <i>agribusiness</i>, o agronegócio, e o dividiram em três partes: fabricar e distribuir o que a fazenda compra, produzir na fazenda e, por fim, guardar, processar e distribuir o que sai dela. Essa última parte é o <b>depois da porteira</b>: indústria, como a usina, transporte, comércio e consumidor.</p>
+   <blockquote>“A soma total de todas as operações envolvidas na fabricação e distribuição de suprimentos agrícolas, nas operações de produção na fazenda e no armazenamento, processamento e distribuição dos produtos agrícolas e dos itens feitos a partir deles.”<cite>Davis e Goldberg, <i>A concept of agribusiness</i>, 1957 (tradução livre)</cite></blockquote>
+   <ul class="autores-lista">
+    <li><b>Davis e Goldberg (1957)</b> criaram o conceito de agribusiness e a divisão em três grandes setores.</li>
+    <li><b>José Luiz Tejon</b> espalhou no Brasil a imagem da porteira para explicar o agronegócio a quem não é do campo.</li>
+    <li><b>Mário Otávio Batalha</b>, em <i>Gestão agroindustrial</i>, é a principal referência acadêmica brasileira para estudar sistemas agroindustriais, como a usina e sua cadeia.</li>
+    <li><b>Massilon J. Araújo</b>, em <i>Fundamentos de agronegócios</i>, apresenta os três elos com os nomes da porteira e explica a agroindústria, a logística e os canais de comercialização.</li>
+   </ul>
+  </details>
+  <div class="mapa-box">
+   <svg id="mapa" viewBox="0 0 900 455" role="group" aria-label="Mapa da logística: da usina ao porto, à indústria, ao mercado, à base distribuidora, ao posto, à rede elétrica e às casas"></svg>
+   <div class="mapa-leg"><span><i style="background:#e0a800"></i>Açúcar</span><span><i style="background:#3a8cf0"></i>Etanol</span><span><i style="background:#f08c00"></i>Energia</span></div>
+  </div>
+  <div class="cad" id="cad"></div>
+  <div class="fluxos"><span class="ida">Produtos vão até você →</span><span class="vem">← O dinheiro que você paga volta pela cadeia e paga a cana, a usina e quem trabalha nela</span></div>
+  <div class="cad-info" id="cadInfo" aria-live="polite"></div>
+  <div class="volta"><h3>O que volta para o canavial</h3><p class="peq" style="margin:4px 0 0">As sobras da usina viram adubo e ração. Assim a usina gasta menos e devolve nutrientes ao solo.</p><div class="volta-grid" id="volta"></div></div>
+  <div class="cad-cards">
+   <article>
+    <span class="etq">Faça a conta</span>
+    <h3>Uma tonelada de cana vira…</h3>
+    <label class="mix"><span>Quanto do açúcar da cana vai para o <b>açúcar</b>: <output id="mixPct">50%</output></span><input id="mix" type="range" min="0" max="100" step="5" value="50"></label>
+    <div class="barras" aria-live="polite">
+     <div><span>Açúcar</span><i><em id="bA"></em></i><b id="nA"></b></div>
+     <div><span>Etanol</span><i><em id="bE"></em></i><b id="nE"></b></div>
+     <div><span>Bagaço</span><i><em style="width:100%;background:var(--terra)"></em></i><b>240 a 280 kg</b></div>
+     <div><span>Energia</span><i><em style="width:40%;background:#f08c00"></em></i><b>31 a 160 kWh</b></div>
+    </div>
+    <p>A usina decide a divisão conforme o preço do açúcar e do etanol. Na safra 2025/26, o Centro-Sul ficou quase meio a meio: 50,38% para o açúcar. Em 2026/27, até setembro, o etanol passou na frente, com 53,44%.</p>
+    <p class="peq">Conta aproximada: 137,79 kg de açúcares aproveitáveis (ATR) por tonelada, média do Centro-Sul em 2025/26 (UNICA), convertidos com os fatores do Consecana. Bagaço: Novacana. Energia: média de SP em 2024/25 (UNICA) até usinas otimizadas (Novacana).</p>
+   </article>
+   <article>
+    <span class="etq">Corrida contra o relógio</span>
+    <h3>Cana não espera</h3>
+    <ol class="relogio">
+     <li><b>Chegada</b>A cana cortada continua viva por dentro e gasta o próprio açúcar. Por isso a usina mói conforme os caminhões chegam.</li>
+     <li><b>Até 8 horas</b>É o tempo ideal entre o corte e a moenda.</li>
+     <li><b>24 horas</b>Até aqui a qualidade do açúcar se mantém. Depois, a perda acelera.</li>
+    </ol>
+    <p>Por isso a usina mói dia e noite durante a safra, e uma moenda parada vira fila de caminhões no pátio. Na Sala de controle, você sente isso na pele.</p>
+    <p class="peq">Pesquisa da Fatec de Jaboticabal divulgada pela Agência FAPESP (2025).</p>
+   </article>
+   <article>
+    <span class="etq">Energia do bagaço</span>
+    <h3>Uma usina que vira usina elétrica</h3>
+    <div class="nums"><div><b>20.409 GWh</b><small>entregues à rede em 2025 pelo bagaço e pela palha da cana</small></div><div><b>12.758 MW</b><small>instalados em junho de 2026, mais que a hidrelétrica de Belo Monte</small></div></div>
+    <p>O bagaço queima na caldeira, o vapor gira a turbina e o gerador, e o mesmo vapor ainda aquece o caldo: é a cogeração. Quase 87% dessa energia é gerada entre maio e novembro, a época seca, quando os reservatórios das hidrelétricas estão mais baixos.</p>
+    <p class="peq">UNICA, Geração para a rede e capacidade instalada (jun. 2026).</p>
+   </article>
+   <article>
+    <span class="etq">Calendário</span>
+    <h3>Safra e entressafra na usina</h3>
+    <div class="cal" role="img" aria-label="Calendário: no Centro-Sul a moagem vai de abril a novembro; em boa parte do Nordeste, de setembro a março.">
+     <span></span><b>J</b><b>F</b><b>M</b><b>A</b><b>M</b><b>J</b><b>J</b><b>A</b><b>S</b><b>O</b><b>N</b><b>D</b>
+     <span>Centro-Sul</span><i></i><i></i><i></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i></i>
+     <span>Nordeste</span><i class="s"></i><i class="s"></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i>
+    </div>
+    <p class="peq" style="margin-top:6px"><i class="cal-leg"></i> moagem · cinza: entressafra. No Nordeste as datas variam de estado para estado.</p>
+    <p>Na entressafra a moenda para. As equipes abrem as máquinas, trocam peças gastas e preparam a usina para a próxima safra. Os tanques de etanol e o armazém de açúcar continuam vendendo o que foi guardado.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="competencias">
+ <div class="wrap">
+  <h2>O que você treina aqui</h2>
+  <div class="comp-grid">
+   <div><img src="img/comp_processo.webp" alt="" loading="lazy" width="160" height="160" onerror="this.remove()"><h3>Seguir um processo</h3><p>Acompanhar a cana de máquina em máquina e explicar o que muda nela em cada etapa.</p></div>
+   <div><img src="img/comp_ciencia.webp" alt="" loading="lazy" width="160" height="160" onerror="this.remove()"><h3>Ciência de verdade</h3><p>Ver evaporação, cristalização, fermentação e destilação acontecendo numa indústria.</p></div>
+   <div><img src="img/comp_energia.webp" alt="" loading="lazy" width="160" height="160" onerror="this.remove()"><h3>Energia e recursos</h3><p>Entender como o bagaço vira vapor e eletricidade e por que as sobras voltam ao campo.</p></div>
+   <div><img src="img/comp_decisao.webp" alt="" loading="lazy" width="160" height="160" onerror="this.remove()"><h3>Tomar decisões</h3><p>Escolher entre açúcar e etanol, equilibrar a moenda com a chegada da cana e pensar em toda a cadeia.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Teste o que você aprendeu</h2>
+  <div class="quiz-grid">
+   <div class="q" id="qbox" aria-live="polite"></div>
+   <div>
+    <h3>Você sabia?</h3>
+    <ul class="fatos" id="fatos" style="margin-top:12px"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--painel)">
+ <div class="wrap">
+  <h2>Palavras da usina</h2>
+  <div class="glos" id="glos"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <h3>De onde vêm as informações</h3>
+  <p class="peq" style="margin:6px 0 0">Maquete 3D genérica, sem marca, montada a partir de descrições públicas do processo industrial da cana. Os números são de fontes públicas, listadas abaixo, e mudam de usina para usina. A Sala de controle usa um modelo simplificado, com preços de mentirinha, para ensinar como as decisões se ligam, não para operar uma usina.</p>
+  <ul id="fontes"></ul>
+  <p class="peq">Também nesta série: <a href="https://kkyqr.itch.io/colhedora-cana">Colhedora de cana em 3D</a>, com o que acontece antes e dentro da porteira.</p>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);document.documentElement.lang='pt-BR';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MODELO='models/usina.json';
+const ORDEM=['balanca','descarga','mesa','preparo','moenda','tratamento','filtro','evaporadores','cozedores','centrifugas','secador','armazem','dornas','colunas','tanques','caldeira','turbogerador','subestacao','controle'];
+const EIXO={X:new THREE.Vector3(1,0,0),Y:new THREE.Vector3(0,0,-1),Z:new THREE.Vector3(0,1,0)};
+const B=(x,y,z)=>new THREE.Vector3(x,z,-y); // Blender -> three
+let C={componentes:{},caminho:[],quiz:[],glossario:[],fatos:[],fontes:[]};
+const nomeDe=id=>C.componentes[id]?.nome||id.replace(/_/g,' ');
+const nr=(v,d=1)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const _q=new THREE.Quaternion(),_m=new THREE.Matrix4(),_v=new THREE.Vector3(),_s=new THREE.Vector3();
+
+// ---------- cena ----------
+const cv=$('#cv'),vis=$('#vis');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+const CEL=matchMedia('(max-width:700px),(pointer:coarse)').matches;
+R.setPixelRatio(Math.min(devicePixelRatio,CEL?1.5:2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;
+const S=new THREE.Scene();
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+const VSKY='varying vec3 vDir;void main(){vDir=normalize(position);vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=p.xyww;}';
+const ceuMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,
+ uniforms:{horizonte:{value:lin(0xdcebf5)},zenite:{value:lin(0x4f93d6)},tempo:{value:0},corNuvem:{value:lin(0xf4f6f8)}},vertexShader:VSKY,
+ fragmentShader:`uniform vec3 horizonte,zenite,corNuvem;uniform float tempo;varying vec3 vDir;
+ float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float ruido(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+ void main(){vec3 d=normalize(vDir);float h=clamp(d.y,0.,1.);vec3 c=mix(horizonte,zenite,smoothstep(0.,.45,h));
+ vec2 uv=d.xz/(d.y+.18)*1.6+vec2(tempo*.004,0.);float n=.6*ruido(uv)+.3*ruido(uv*2.3)+.1*ruido(uv*5.1);
+ c=mix(c,corNuvem,smoothstep(.5,.72,n)*smoothstep(.02,.3,h)*.85);gl_FragColor=vec4(c,1.);
+ #include <encodings_fragment>
+ }`});
+const estudioMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,
+ uniforms:{uT:{value:0},uTopo:{value:lin(0x9fb0b8)},uMeio:{value:lin(0xeef1f2)},uBaixo:{value:lin(0xd9dfe2)},uLuz:{value:lin(0xffffff)},uBrilho:{value:lin(0xf08c00)}},vertexShader:VSKY,
+ fragmentShader:`uniform float uT;uniform vec3 uTopo,uMeio,uBaixo,uLuz,uBrilho;varying vec3 vDir;void main(){float y=vDir.y;
+ vec3 c=mix(uMeio,uTopo,smoothstep(0.,.42,y));c=mix(c,uBaixo,smoothstep(0.,-.25,y));float ang=atan(vDir.x,vDir.z);
+ c+=uBrilho*.18*exp(-abs(y)*6.)*(.55+.45*cos(ang+.6));c*=.86+.14*smoothstep(-1.,.6,cos(ang+.8));
+ float s=ang*1.4+y*3.-uT*.05;float f=pow(.5+.5*sin(s*5.),6.)*.5+pow(.5+.5*sin(s*2.3+1.7),12.)*.5;
+ c+=uLuz*.4*f*smoothstep(.02,.16,y)*(1.-smoothstep(.7,1.,y));gl_FragColor=vec4(c,1.);
+ #include <encodings_fragment>
+ }`});
+const rxFundoMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,uniforms:{a:{value:lin(0x04101f)},b:{value:lin(0x0d2c4f)}},vertexShader:VSKY,
+ fragmentShader:`uniform vec3 a,b;varying vec3 vDir;void main(){vec3 c=mix(b,a,smoothstep(-.2,.6,vDir.y));gl_FragColor=vec4(c,1.);
+ #include <encodings_fragment>
+ }`});
+const cupula=new THREE.Mesh(new THREE.SphereGeometry(500,32,16),ceuMat);cupula.renderOrder=-1000;cupula.frustumCulled=false;
+cupula.onBeforeRender=(r,s,c)=>{cupula.position.copy(c.position);cupula.updateMatrixWorld();};S.add(cupula);
+const nevoa=new THREE.Fog(0xdcebf5,110,300),rxNevoa=new THREE.Fog(0x0a2340,120,320);S.fog=nevoa;
+const cam=new THREE.PerspectiveCamera(38,1,0.5,800);
+const OC=new THREE.OrbitControls(cam,cv);OC.enableDamping=true;OC.maxPolarAngle=Math.PI*0.48;OC.minDistance=6;OC.maxDistance=170;
+const hemi=new THREE.HemisphereLight(new THREE.Color(0.85,0.9,1),new THREE.Color(0.42,0.38,0.3),1.05);S.add(hemi);
+const sol=new THREE.DirectionalLight(new THREE.Color(1,0.92,0.78),1.7);sol.position.set(45,70,35);sol.castShadow=true;sol.shadow.mapSize.set(CEL?1024:2048,CEL?1024:2048);
+Object.assign(sol.shadow.camera,{left:-48,right:48,top:40,bottom:-40,near:1,far:220});sol.shadow.bias=-0.0006;sol.shadow.normalBias=0.04;S.add(sol);
+const palco={canhao:new THREE.SpotLight(0xfff0d8,0,220,0.7,0.6,0),contra:new THREE.DirectionalLight(0x7fa8ff,0),lado:new THREE.DirectionalLight(0xffb070,0)};
+palco.canhao.position.set(10,80,40);palco.contra.position.set(-40,30,-45);palco.lado.position.set(45,20,20);Object.values(palco).forEach(l=>S.add(l));S.add(palco.canhao.target);
+function ambiente(m){const e=m==='exp',x=m==='rx';cupula.material=e?estudioMat:x?rxFundoMat:ceuMat;S.fog=e?null:x?rxNevoa:nevoa;
+ R.toneMappingExposure=e?0.92:x?1.1:1.0;palco.canhao.intensity=e?2.2:0;palco.contra.intensity=e?0.9:x?0.6:0;palco.lado.intensity=e?0.5:0;hemi.intensity=e?0.95:x?0.55:1.05;sol.intensity=e?1.1:x?0.9:1.7;sol.castShadow=!e&&!x;}
+// gramado e canavial em volta da usina
+const chaoTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#7a9558';g.fillRect(0,0,256,256);let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<1800;i++){g.fillStyle=`rgba(${80+rnd()*40|0},${105+rnd()*40|0},${55+rnd()*25|0},${.25+rnd()*.3})`;g.fillRect(rnd()*256,rnd()*256,2+rnd()*4,1+rnd()*3);}
+ for(let i=0;i<8;i++){g.fillStyle='rgba(50,80,35,.12)';g.fillRect(0,i*32+12,256,6);}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(40,40);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t;})();
+const chao=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.MeshStandardMaterial({map:chaoTex,roughness:1}));chao.rotation.x=-Math.PI/2;chao.position.y=-0.32;chao.receiveShadow=true;S.add(chao);
+
+// ---------- estado ----------
+const st={modo:'trab',exp:1,expAt:0,vel:1,play:true,sel:null,t:0,rx:false};
+let M=null;
+
+function preparar(gltf){
+ const root=gltf.scene;const comps={},giros=[],correntes=[],raizes=[],tubos=[],tuboMats=[];
+ root.traverse(o=>{const u=o.userData||{};
+  if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material.metalness>0.3)o.material.metalness=0.3;}
+  if(u.componente){(comps[u.componente]??=[]).push(o);raizes.push(o);}
+  if(u.giro_eixo)giros.push({o,q0:o.quaternion.clone(),ax:EIXO[u.giro_eixo],v:u.giro_vel,a:0});
+  if(u.pontos){tubos.push(o);o.traverse(x=>{if(x.isMesh){x.material=x.material.clone();tuboMats.push(x.material);}});}
+ });
+ root.traverse(o=>{const v=o.userData?.corrente_vel;if(!v)return;
+  const ch=[...o.children].sort((a,b)=>a.name<b.name?-1:1);const P=ch.map(c=>c.position.clone());const n=P.length;const L=[0];
+  for(let i=0;i<n;i++)L.push(L[i]+P[i].distanceTo(P[(i+1)%n]));
+  const tan=i=>P[(i+1)%n].clone().sub(P[i]).normalize();
+  correntes.push({o,ch,P,L,tot:L[n],q0:ch.map(c=>c.quaternion.clone()),t0:ch.map((c,i)=>tan(i)),v,off:0,tan});});
+ const mats={},meshes={};
+ for(const id in comps)for(const r of comps[id]){mats[id]??=[];
+  const visit=o=>{if(o!==r&&o.userData?.componente)return;if(o.isMesh){(meshes[id]??=[]).push(o);const m=o.material.clone();m.userData.casca=true;o.material=m;o.userData.comp=id;mats[id].push(m);}o.children.forEach(visit);};visit(r);}
+ root.updateMatrixWorld(true);const caixa=new THREE.Box3().setFromObject(root);const centro=caixa.getCenter(new THREE.Vector3());
+ // explosão automática: cada parte sobe e se afasta um pouco do centro da usina
+ const exp=raizes.map(r=>{const id=r.userData.componente;const b=new THREE.Box3().setFromObject(r);const c=b.getCenter(new THREE.Vector3());
+  const d=new THREE.Vector3(c.x-centro.x,0,c.z-centro.z);const fora=d.length()*0.22;d.normalize();const sobe=4+(ORDEM.indexOf(id)%3)*2.6+(id==='filtro'?2:0);
+  const v=d.multiplyScalar(fora).add(new THREE.Vector3(0,sobe,0));return{r,comp:id,p0:r.position.clone(),dir:v.clone().normalize(),m:v.length(),c};});
+ const nomes={};root.traverse(o=>{nomes[o.name]=o;});const no=n=>nomes[n];
+ const cc={};for(const id in comps){const b=new THREE.Box3();comps[id].forEach(o=>b.expandByObject(o));cc[id]={c:b.getCenter(new THREE.Vector3()),b,exp:exp.filter(e=>e.comp===id)};}
+ for(const id in cc)cc[id].off0=cc[id].c.clone().sub(comps[id][0].getWorldPosition(new THREE.Vector3()));
+ const caixaExp=new THREE.Box3();for(const id in cc){const off=new THREE.Vector3();cc[id].exp.forEach(e=>off.addScaledVector(e.dir,e.m));let p=comps[id][0].parent,pid=null;while(p&&!pid){pid=p.userData?.componente;p=p.parent;}if(pid&&cc[pid])cc[pid].exp.forEach(e=>off.addScaledVector(e.dir,e.m));caixaExp.union(cc[id].b.clone().translate(off));}
+ const outros=[];root.traverse(o=>{if(!o.isMesh||o.userData.comp)return;let p=o,t=false;while(p){if(p.userData?.pontos){t=true;break;}p=p.parent;}if(!t)outros.push(o);});
+ return{root,comps,giros,correntes,mats,meshes,exp,centro,caixa,caixaExp,no,cc,tubos,tuboMats,outros};
+}
+function carregar(){return new Promise((ok,erro)=>new THREE.GLTFLoader().load(MODELO,g=>ok(preparar(g)),e=>{if(e.total)$('#barraCarga').style.width=(100*e.loaded/e.total)+'%';},erro));}
+
+// ---------- gotas nos canos: cada produto corre na sua cor ----------
+const FLU={Caldo:[0xf2c12e,1.6,0.28],Xarope:[0xc9801f,1.1,0.26],Vapor:[0xffffff,4.5,0.3],Vinho:[0xd0607a,1.3,0.26],Etanol:[0x3a8cf0,2.0,0.22],Vinhaca:[0x7a4a22,1.1,0.28],Energia:[0xffd400,8,0.18]};
+let gotas=null;
+function montarGotas(){
+ const lista=[];M.tubos.forEach(o=>{const t=o.name.split('_')[1];const f=FLU[t];if(!f)return;const a=o.userData.pontos;const pts=[];for(let i=0;i<a.length;i+=3)pts.push(B(a[i],a[i+1],a[i+2]));
+  const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+pts[i].distanceTo(pts[i-1]));const tot=L[L.length-1];
+  lista.push({pts,L,tot,n:Math.max(2,Math.round(tot/(t==='Energia'?2.4:1.5))),v:f[1],r:f[2],cor:new THREE.Color(f[0]),off:0,tipo:t});});
+ const N=lista.reduce((s,c)=>s+c.n,0);const im=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshBasicMaterial({toneMapped:false}),N);im.frustumCulled=false;
+ let k=0;lista.forEach(c=>{for(let j=0;j<c.n;j++)im.setColorAt(k++,c.cor);});S.add(im);gotas={im,lista};
+}
+function atualizarGotas(dt,v){
+ if(!gotas)return;let k=0;const im=gotas.im;
+ for(const c of gotas.lista){c.off=(c.off+c.v*v*dt)%c.tot;
+  for(let j=0;j<c.n;j++){const s=(c.off+j*c.tot/c.n)%c.tot;let i=1;while(i<c.L.length-1&&c.L[i]<s)i++;const a=c.pts[i-1],b=c.pts[i];const t=Math.min(1,Math.max(0,(s-c.L[i-1])/Math.max(1e-4,c.L[i]-c.L[i-1])));
+   _v.copy(a).lerp(b,t);const r=c.r*(st.rx?1.25:1);_m.makeScale(r,r,r);_m.setPosition(_v);im.setMatrixAt(k++,_m);}}
+ im.instanceMatrix.needsUpdate=true;
+}
+// fumaça da chaminé
+const fumaca=(()=>{const g=new THREE.Group();const geo=new THREE.SphereGeometry(1,10,8);const ps=[];
+ for(let i=0;i<24;i++){const m=new THREE.MeshLambertMaterial({color:0xe9ecee,transparent:true,opacity:0,depthWrite:false});const s=new THREE.Mesh(geo,m);g.add(s);ps.push({s,t:i/24*7});}
+ S.add(g);return{g,ps,o:B(-8.1,-10.8,16.4)};})();
+function atualizarFumaca(dt,v){fumaca.ps.forEach(p=>{p.t=(p.t+dt*(0.4+v*0.6))%7;const k=p.t/7;p.s.position.set(fumaca.o.x+k*7,fumaca.o.y+k*11,fumaca.o.z-k*2);const e=0.7+k*3;p.s.scale.set(e,e,e);p.s.material.opacity=0.5*(1-k)*Math.min(1,k*8);});}
+// caminhões no pátio (a fila da Sala de controle)
+const filaCam=(()=>{const N=12;const mk=(w,h,d,x,y,cor)=>{const g=new THREE.BoxGeometry(w,h,d);g.translate(x,y,0);const m=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({color:cor,roughness:.6}),N);m.castShadow=true;m.frustumCulled=false;S.add(m);return m;};
+ const partes=[mk(6.2,1.6,2.4,-0.6,1.6,0x66707a),mk(6.0,0.35,2.2,-0.6,2.55,0x8c8c3c),mk(1.8,2.3,2.4,3.4,1.35,0x2f6fb0),mk(7.6,0.5,1.2,0,0.55,0x222222)];
+ const pos=[];for(let f=0;f<3;f++)for(let k=0;k<4;k++)pos.push(B(-30+k*8,15+f*3.2,0));
+ function mostrar(n){partes.forEach(p=>{for(let i=0;i<N;i++){if(i<n){_m.makeTranslation(pos[i].x,pos[i].y,pos[i].z);}else _m.makeScale(0,0,0);p.setMatrixAt(i,_m);}p.instanceMatrix.needsUpdate=true;});}
+ mostrar(3);return{mostrar,partes};})();
+
+// ---------- animação ----------
+function animar(dt,vel){
+ M.giros.forEach(g=>{g.a+=g.v*vel*dt;_q.setFromAxisAngle(g.ax,g.a);g.o.quaternion.copy(g.q0).multiply(_q);});
+ M.correntes.forEach(c=>{c.off=(c.off+c.v*vel*dt)%c.tot;if(c.off<0)c.off+=c.tot;const n=c.ch.length;
+  c.ch.forEach((o,k)=>{let s=(c.L[k]+c.off)%c.tot;let i=0;while(i<n-1&&c.L[i+1]<=s)i++;const a=c.P[i],b=c.P[(i+1)%n];const t=(s-c.L[i])/Math.max(1e-4,c.L[i+1]-c.L[i]);
+   o.position.copy(a).lerp(b,t);_q.setFromUnitVectors(c.t0[k],c.tan(i));o.quaternion.copy(_q).multiply(c.q0[k]);});});
+}
+function explodir(k){M.exp.forEach(e=>{const off=e.dir.clone().multiplyScalar(e.m*k);const pai=e.r.parent;if(pai){pai.updateMatrixWorld();const inv=new THREE.Matrix3().setFromMatrix4(pai.matrixWorld).invert();off.applyMatrix3(inv);}e.r.position.copy(e.p0).add(off);});}
+
+// ---------- Raio-X dos fluxos: máquinas viram vidro azul; os canos acendem ----------
+const matRX=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,
+ uniforms:{cor:{value:new THREE.Color(0x5fd4ff)},base:{value:0.02},forca:{value:0.55},tempo:{value:0}},
+ vertexShader:'varying float vB;varying float vY;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);vB=1.-abs(dot(n,normalize(-mv.xyz)));vY=(modelMatrix*vec4(position,1.)).y;gl_Position=projectionMatrix*mv;}',
+ fragmentShader:'uniform vec3 cor;uniform float base,forca,tempo;varying float vB;varying float vY;void main(){float f=base+forca*pow(vB,2.2);float scan=1.-smoothstep(0.,.05,abs(fract(vY*.12-tempo*.15)-.5));gl_FragColor=vec4(cor*(f+scan*.18),1.);}'});
+const matAresta=new THREE.LineBasicMaterial({color:0x9fe6ff,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending});
+const cacheArestas=new Map();
+const grade=new THREE.Mesh(new THREE.PlaneGeometry(260,260),new THREE.ShaderMaterial({extensions:{derivatives:true},transparent:true,depthWrite:false,fog:false,
+ uniforms:{linha:{value:new THREE.Color(0x3d8bd5)}},
+ vertexShader:'varying vec2 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xz;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform vec3 linha;varying vec2 vP;float g(vec2 p,float e){vec2 q=abs(fract(p/e-.5)-.5)/fwidth(p/e);return 1.-min(min(q.x,q.y),1.);}void main(){float a=g(vP,2.)*.2+g(vP,10.)*.5;float r=length(vP);gl_FragColor=vec4(linha*a,a*(1.-smoothstep(50.,110.,r)));}'}));
+grade.rotation.x=-Math.PI/2;grade.position.y=-0.28;grade.visible=false;S.add(grade);
+function raioX(){
+ if(!M)return;const on=st.rx;
+ for(const id in M.meshes)M.meshes[id].forEach(o=>{const m=o.userData.matN||o.material;o.userData.matN=m;const vidro=on&&id!==st.sel;
+  o.material=vidro?matRX:m;o.castShadow=!vidro;
+  if(vidro&&!o.userData.aresta){let g=cacheArestas.get(o.geometry.uuid);if(!g){g=new THREE.EdgesGeometry(o.geometry,30);cacheArestas.set(o.geometry.uuid,g);}const l=new THREE.LineSegments(g,matAresta);l.raycast=()=>{};o.add(l);o.userData.aresta=l;}
+  if(o.userData.aresta)o.userData.aresta.visible=vidro;});
+ M.outros.forEach(o=>{o.userData.matN??=o.material;o.material=on?matRX:o.userData.matN;o.castShadow=!on;o.receiveShadow=!on;});
+ M.tuboMats.forEach(m=>{m.emissive=m.emissive||new THREE.Color();m.userData.em0??=m.emissive.clone();if(on){m.emissive.copy(m.color).multiplyScalar(0.9);}else m.emissive.copy(m.userData.em0);});
+}
+function aplicarModo(){
+ if(!M)return;st.rx=st.modo==='rx';
+ ['mTrab','mExp','mRx','mCtl'].forEach(b=>$('#'+b).setAttribute('aria-pressed',({mTrab:'trab',mExp:'exp',mRx:'rx',mCtl:'ctl'})[b]===st.modo));
+ $('#ctlExp').hidden=st.modo!=='exp';const ex=st.modo==='exp';
+ M.tubos.forEach(o=>o.visible=!ex);if(gotas)gotas.im.visible=!ex;fumaca.g.visible=!ex&&!st.rx;filaCam.partes.forEach(p=>p.visible=!ex&&!st.rx);
+ chao.visible=!ex&&!st.rx;grade.visible=st.rx;ambiente(st.modo);pintar();
+}
+const contornoMat=new THREE.ShaderMaterial({uniforms:{cor:{value:new THREE.Color(0xff8a00)},t:{value:0}},side:THREE.BackSide,transparent:true,depthWrite:false,
+ vertexShader:'uniform float t;void main(){vec3 p=position+normal*(0.05+0.02*sin(t*5.0));gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',
+ fragmentShader:'uniform vec3 cor;uniform float t;void main(){gl_FragColor=vec4(cor,0.7+0.3*sin(t*5.0));}'});
+const CINZA=new THREE.Color(0x9aa3a0);let selMats=[];
+function pintar(){
+ if(!M)return;const isolar=!!st.sel;const fundo=st.modo==='exp'?0.07:0.2;selMats=[];
+ for(const id in M.mats)M.mats[id].forEach(m=>{const s=id===st.sel;m.userData.cor0??=m.color.clone();
+  if(s&&m.emissive){m.emissive.setHex(0xff7a00);selMats.push(m);}else if(m.emissive){m.emissive.setHex(0x000000);m.emissiveIntensity=1;}
+  const apagado=isolar&&!s;m.color.copy(m.userData.cor0);if(apagado)m.color.lerp(CINZA,0.75);
+  m.transparent=apagado;m.opacity=apagado?fundo:1;m.depthWrite=!apagado;});
+ for(const id in M.meshes)M.meshes[id].forEach(o=>{const s=id===st.sel;
+  if(s&&!o.userData.contorno){const c=new THREE.Mesh(o.geometry,contornoMat);c.raycast=()=>{};c.renderOrder=2;o.add(c);o.userData.contorno=c;}
+  if(o.userData.contorno)o.userData.contorno.visible=s;});
+ raioX();
+ document.querySelectorAll('.rot,.lista button').forEach(b=>b.classList.toggle('on',b.dataset.id===st.sel));
+}
+function montarRotulos(){const ids=ORDEM.filter(id=>M.comps[id]);
+ $('#rotulos').innerHTML=ids.map(id=>`<button class="rot" data-id="${esc(id)}" hidden>${esc(nomeDe(id))}</button>`).join('');montarListaDe();}
+function centroComp(id){const b=new THREE.Box3();M.comps[id].forEach(o=>b.expandByObject(o));return b;}
+function posRotulos(){
+ const W=vis.clientWidth,H=vis.clientHeight;const mostrar=st.modo==='exp'&&st.expAt>0.3;const postos=[];
+ const els=[...document.querySelectorAll('.rot')].map(el=>{const id=el.dataset.id;if(!mostrar&&id!==st.sel){el.hidden=true;return null;}
+  const c=M.comps[id][0].getWorldPosition(new THREE.Vector3()).add(M.cc[id].off0);c.project(cam);
+  const ok=c.z<1&&Math.abs(c.x)<1.05&&Math.abs(c.y)<1.05;el.hidden=!ok;return ok?{el,x:(c.x+1)/2*W,y:(1-c.y)/2*H,sel:id===st.sel}:null;}).filter(Boolean);
+ els.sort((a,b)=>(b.sel-a.sel)||(a.y-b.y)).forEach(r=>{const w=r.el.offsetWidth+6,h=r.el.offsetHeight+4;let y=r.y,k=0;
+  while(k<8&&postos.some(p=>Math.abs(p.x-r.x)<(p.w+w)/2&&Math.abs(p.y-y)<(p.h+h)/2)){y+=h;k++;}
+  if(k>=8&&!r.sel){r.el.hidden=true;return;}postos.push({x:r.x,y,w,h});r.el.style.left=r.x+'px';r.el.style.top=Math.min(H-70,y)+'px';});
+}
+function selecionar(id,focar=true){
+ st.sel=id;pintar();const f=$('#ficha');
+ if(!id){f.innerHTML=`<span class="etq">Ficha da máquina</span><h3>Escolha uma parte da usina</h3><p>Toque em qualquer máquina ou num nome abaixo. No modo Explodir, cada parte sobe e se afasta para você ver uma por uma.</p><div class="lista" id="lista"></div>`;montarListaDe();return;}
+ const c=C.componentes[id]||{};const etapa=c.etapa?C.caminho.find(e=>e.etapa===c.etapa):null;
+ f.innerHTML=`<span class="etq">${etapa?`Etapa ${esc(c.etapa)}: ${esc(etapa.titulo)}`:'Parte da usina'}</span>
+  <h3>${esc(nomeDe(id))}</h3>${c.resumo?`<p><b>${esc(c.resumo)}</b></p>`:''}
+  ${c.oQueFaz?`<h4>O que faz</h4><p>${esc(c.oQueFaz)}</p>`:''}
+  ${c.comoFunciona?`<h4>Como funciona</h4><p>${esc(c.comoFunciona)}</p>`:''}
+  ${(c.numeros||[]).length?`<h4>Em números</h4><div class="nums">${c.numeros.map(n=>`<div><b>${esc(n.valor)}</b><small>${esc(n.rotulo)}</small></div>`).join('')}</div>`:''}
+  ${c.curiosidade?`<p class="curio"><b>Curiosidade:</b> ${esc(c.curiosidade)}</p>`:''}
+  <div class="nav"><button data-n="-1">← Anterior</button><button data-n="1">Próxima →</button></div>
+  <div class="lista" id="lista"></div>`;
+ montarListaDe();
+ f.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{const ids=ORDEM.filter(x=>M.comps[x]);const k=(ids.indexOf(id)+ +b.dataset.n+ids.length)%ids.length;selecionar(ids[k]);});
+ if(focar)focarEm([id]);
+}
+function montarListaDe(){const ids=ORDEM.filter(id=>M&&M.comps[id]);const l=$('#lista');if(l)l.innerHTML=ids.map(id=>`<button data-id="${esc(id)}" class="${id===st.sel?'on':''}">${esc(nomeDe(id))}</button>`).join('');}
+let voo=null;
+function focarEm(ids){
+ if(!M)return;const ex=st.modo==='exp';if(ex){explodir(st.exp);M.root.updateMatrixWorld(true);}const b=new THREE.Box3();ids.forEach(id=>M.comps[id]?.forEach(o=>b.expandByObject(o)));if(ex)explodir(st.expAt);if(b.isEmpty())return;
+ const c=b.getCenter(new THREE.Vector3()),r=Math.max(4,b.getSize(new THREE.Vector3()).length()*0.6);
+ const dir=cam.position.clone().sub(OC.target).normalize();dir.y=Math.min(Math.max(dir.y,0.3),0.6);dir.normalize();
+ voo={t:0,p0:cam.position.clone(),a0:OC.target.clone(),p1:c.clone().addScaledVector(dir,r*1.9+6),a1:c};
+}
+function enquadrar(cs,dir,margem=0.9){const c=new THREE.Box3().setFromPoints(cs).getCenter(new THREE.Vector3());
+ const cm=cam.clone();cm.aspect=vis.clientWidth/Math.max(1,vis.clientHeight);cm.updateProjectionMatrix();let lo=5,hi=400;
+ for(let k=0;k<26;k++){const d=(lo+hi)/2;cm.position.copy(c).addScaledVector(dir,d);cm.lookAt(c);cm.updateMatrixWorld();const ok=cs.every(p=>{const q=p.clone().project(cm);return q.z<1&&Math.abs(q.x)<margem&&Math.abs(q.y)<margem*0.86;});if(ok)hi=d;else lo=d;}
+ return{p:c.clone().addScaledVector(dir,hi),c};}
+function cantos(b){const pts=[];for(let i=0;i<8;i++)pts.push(new THREE.Vector3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z));return pts;}
+const DIR0=B(-0.5,-0.78,0.62).normalize();
+function camInicial(){if(!M){voo={t:0,p0:cam.position.clone(),a0:OC.target.clone(),p1:B(-40,-60,45),a1:B(2,0,2)};return;}
+ const b=M.caixa.clone();b.max.y=Math.min(b.max.y,6);b.expandByScalar(-3);const f=enquadrar(cantos(b),DIR0,1.02);voo={t:0,p0:cam.position.clone(),a0:OC.target.clone(),p1:f.p,a1:f.c};}
+
+// clique em peça
+const ray=new THREE.Raycaster();let down=null;
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+cv.addEventListener('pointerup',e=>{if(!down||!M){down=null;return;}const d=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(d>6)return;
+ const r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},cam);
+ const hits=ray.intersectObject(M.root,true).filter(h=>h.object.userData.comp&&(!h.object.material.transparent||h.object.material.opacity>0.5||st.rx));
+ selecionar(hits[0]?hits[0].object.userData.comp:null);$('#dica').hidden=true;});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&(b.closest('.lista')||b.classList.contains('rot')))selecionar(b.dataset.id);});
+
+// ---------- painel: mostradores e alavancas (mesmo desenho da colhedora) ----------
+const NS='http://www.w3.org/2000/svg',A0=-120,A1=120;
+const ang=(v,a,b)=>A0+(Math.min(b,Math.max(a,v))-a)/(b-a)*(A1-A0);
+const pol=(r,g)=>{const t=(g-90)*Math.PI/180;return[60+r*Math.cos(t),60+r*Math.sin(t)];};
+function arco(r,g0,g1){const[x0,y0]=pol(r,g0),[x1,y1]=pol(r,g1);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${g1-g0>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;}
+function mostrador(id,o){
+ const el=$('#'+id);if(!el)return null;const{min,max,passo,rot,faixas=[],nome,un}=o;let h='';
+ h+=`<circle cx="60" cy="60" r="57" fill="#2b302d" stroke="#0a0c0b" stroke-width="2"/><circle cx="60" cy="60" r="52" fill="#0c0f0d"/>`;
+ faixas.forEach(([a,b,c])=>h+=`<path d="${arco(45,ang(a,min,max),ang(b,min,max))}" stroke="${c}" stroke-width="6" fill="none"/>`);
+ for(let v=min;v<=max+1e-6;v+=passo/2){const maior=Math.abs(((v-min)/passo)-Math.round((v-min)/passo))<1e-6,g=ang(v,min,max),[x0,y0]=pol(maior?49:50,g),[x1,y1]=pol(maior?40:44,g);
+  h+=`<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="#e8eee9" stroke-width="${maior?2:1}"/>`;
+  if(maior&&rot!==false){const[tx,ty]=pol(31,g);h+=`<text x="${tx.toFixed(1)}" y="${(ty+3.5).toFixed(1)}" fill="#e8eee9" font-size="10" font-family="Nunito,sans-serif" font-weight="700" text-anchor="middle">${rot?rot(v):v}</text>`;}}
+ if(o.marcas)o.marcas.forEach(([v,t])=>{const[tx,ty]=pol(31,ang(v,min,max));h+=`<text x="${tx.toFixed(1)}" y="${(ty+4).toFixed(1)}" fill="#e8eee9" font-size="12" font-family="Fredoka,sans-serif" text-anchor="middle">${t}</text>`;});
+ h+=`<text x="60" y="${o.dig?84:88}" fill="#9fb0a4" font-size="7" font-family="Nunito,sans-serif" font-weight="800" text-anchor="middle">${nome}</text>`;
+ if(o.dig)h+=`<rect x="36" y="89" width="48" height="16" rx="3" fill="#1d2a1f" stroke="#3b4a3e"/><text class="dg" x="60" y="101" fill="#9be38f" font-size="11" font-family="Fredoka,sans-serif" text-anchor="middle">0</text>`;
+ h+=`<text x="60" y="${o.dig?116:100}" fill="#9fb0a4" font-size="7.5" font-family="Nunito,sans-serif" text-anchor="middle">${un||''}</text>`;
+ if(o.alvo)h+=`<g class="al"><path d="M60 11 L55 2 L65 2Z" fill="#f08c00"/></g>`;
+ h+=`<g class="ag" style="transform-origin:60px 60px"><path d="M58.5 66 L60 13 L61.5 66z" fill="#ff6a2a"/></g><circle cx="60" cy="60" r="6" fill="#2b302d" stroke="#0a0c0b"/>`;
+ const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 120 120');svg.setAttribute('role','img');svg.innerHTML=h;el.appendChild(svg);
+ const ag=svg.querySelector('.ag'),al=svg.querySelector('.al'),dg=svg.querySelector('.dg');
+ return{por(v){ag.style.transform=`rotate(${ang(v,min,max)}deg)`;svg.setAttribute('aria-label',`${nome}: ${o.txt?o.txt(v):Math.round(v)} ${un||''}`);},
+  alvo(v){if(al)al.setAttribute('transform',`rotate(${ang(v,min,max)} 60 60)`);},dig(t){if(dg&&dg.textContent!==t)dg.textContent=t;}};
+}
+// alavanca vertical: topo = máximo
+function alavanca(id,o){
+ const box=$('#'+id),svg=box.querySelector('svg');const{min,max}=o;const y=v=>14+(max-v)/(max-min)*82;
+ svg.innerHTML=`<rect x="14" y="4" width="52" height="102" rx="10" fill="#262b28" stroke="#0a0c0b"/><rect x="36" y="12" width="8" height="86" rx="4" fill="#070908"/>`+
+  (o.marcas||[]).map(([v,t])=>`<line x1="46" x2="52" y1="${y(v)}" y2="${y(v)}" stroke="#9fb0a4"/><text x="60" y="${y(v)+4}" fill="#e8eee9" font-size="10" font-family="Fredoka,sans-serif" text-anchor="middle">${t}</text>`).join('')+
+  (o.verde?`<rect x="18" y="${y(o.verde[1])}" width="4" height="${y(o.verde[0])-y(o.verde[1])}" fill="#2f9e52"/>`:'')+
+  `<g class="mc"><rect x="26" y="-9" width="28" height="18" rx="7" fill="${o.cor||'#f08c00'}" stroke="#7a4300"/><rect x="29" y="-5" width="22" height="3" rx="1.5" fill="rgba(255,255,255,.45)"/></g>`;
+ const mc=svg.querySelector('.mc');let seg=null;
+ const set=v=>{mc.setAttribute('transform',`translate(0 ${y(v).toFixed(1)})`);box.setAttribute('aria-valuenow',Math.round(v));box.setAttribute('aria-valuetext',o.txt?o.txt(v):String(Math.round(v)));};
+ const mover=e=>{const r=svg.getBoundingClientRect();const py=(e.clientY-r.top)/r.height*110;const v=Math.min(max,Math.max(min,max-(py-14)/82*(max-min)));o.mudou(v);};
+ box.addEventListener('pointerdown',e=>{e.preventDefault();seg=e.pointerId;try{box.setPointerCapture(e.pointerId);}catch(_){}mover(e);});
+ box.addEventListener('pointermove',e=>{if(seg===e.pointerId)mover(e);});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>box.addEventListener(ev,e=>{if(seg===e.pointerId)seg=null;}));
+ return{set};
+}
+
+// ---------- Sala de controle: moenda, mix e caldeira (modelo simplificado, preços de mentirinha) ----------
+const Ctl=(()=>{
+ const ATR=137.79,F_AC=1.0495,F_ET=1.6913; // UNICA 2025/26 (Centro-Sul); fatores Consecana
+ let ativo=false,s;
+ const novo=()=>({h:6,dia:1,fila:390,pilha:1800,r:0,alvoMo:550,mix:0.5,cal:0.55,acc:0,mo:0,perda:0,ac:0,et:0,en:0,re:0,pa:2600,pe:4100,ultH:6,vapor:0,pres:0,mw:0,fator:1,chegada:600,esp:0});
+ s=novo();
+ const G={esp:mostrador('gEsp',{min:0,max:24,passo:4,nome:'ESPERA NO PÁTIO',un:'horas',dig:true,faixas:[[0,8,'#2f9e52'],[8,16,'#f1c232'],[16,24,'#dd4f35']]}),
+  mo:mostrador('gMo',{min:0,max:900,passo:150,rot:v=>v%300?'':v,nome:'MOENDA',un:'t de cana por hora',dig:true,alvo:true,faixas:[[450,760,'#2f9e52'],[760,900,'#dd4f35']]}),
+  pr:mostrador('gPr',{min:0,max:100,passo:20,nome:'CALDEIRA',un:'bar',dig:true,faixas:[[0,50,'#dd4f35'],[60,72,'#2f9e52']]}),
+  mw:mostrador('gMw',{min:0,max:40,passo:10,nome:'ENERGIA VENDIDA',un:'MW'}),
+  bag:mostrador('gBag',{min:0,max:4000,passo:1000,rot:false,nome:'PILHA DE BAGAÇO',un:'t',marcas:[[150,'0'],[3850,'4 mil']],faixas:[[0,300,'#dd4f35']]})};
+ const L={mo:alavanca('alMo',{min:0,max:900,marcas:[[900,'900'],[450,'450'],[0,'0']],verde:[450,760],txt:v=>Math.round(v)+' t por hora',mudou:v=>{s.alvoMo=v;}}),
+  mix:alavanca('alMix',{min:35,max:65,marcas:[[65,'Aç'],[50,'½'],[35,'Et']],cor:'#f2c12e',txt:v=>Math.round(v)+'% para o açúcar',mudou:v=>{s.mix=v/100;}}),
+  cal:alavanca('alCal',{min:0,max:100,marcas:[[100,'100'],[50,'50'],[0,'0']],cor:'#dd4f35',txt:v=>Math.round(v)+'% de queima',mudou:v=>{s.cal=v/100;}})};
+ const tecla={};
+ const MAPA={KeyW:'mo+',KeyS:'mo-',ArrowUp:'mo+',ArrowDown:'mo-',KeyA:'mix+',KeyD:'mix-',KeyQ:'cal-',KeyE:'cal+'};
+ const naTela=()=>{const r=vis.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;};
+ addEventListener('keydown',e=>{const k=MAPA[e.code];if(!ativo||!k||e.altKey||e.ctrlKey||e.metaKey||!naTela()||e.target.closest?.('input,textarea,select,.tour'))return;e.preventDefault();tecla[k]=true;});
+ addEventListener('keyup',e=>{const k=MAPA[e.code];if(k)tecla[k]=false;});
+ let msgAnt='',hudT=0,fila0=-1;
+ function entrar(){ativo=true;$('#hud').hidden=false;vis.classList.add('dirigindo');selecionar(null,false);camInicial();hud();}
+ function sair(){ativo=false;$('#hud').hidden=true;vis.classList.remove('dirigindo');Object.keys(tecla).forEach(k=>tecla[k]=false);Som.procNivel(0);filaCam.mostrar(3);}
+ function passo(dt){
+  if(!ativo)return 1;
+  if(tecla['mo+'])s.alvoMo=Math.min(900,s.alvoMo+260*dt);if(tecla['mo-'])s.alvoMo=Math.max(0,s.alvoMo-260*dt);
+  if(tecla['mix+'])s.mix=Math.min(0.65,s.mix+0.12*dt);if(tecla['mix-'])s.mix=Math.max(0.35,s.mix-0.12*dt);
+  if(tecla['cal+'])s.cal=Math.min(1,s.cal+0.4*dt);if(tecla['cal-'])s.cal=Math.max(0,s.cal-0.4*dt);
+  const dh=dt/30; // 1 s real = 2 min de usina
+  s.h+=dh;if(s.h>=24){s.h-=24;s.dia++;}
+  // caminhões chegam o dia todo, mais à noite (frota que colhe no fresco); cada carga ~65 t
+  s.chegada=600+120*Math.sin(2*Math.PI*(s.h-20)/24);s.acc+=s.chegada*dh;while(s.acc>=65){s.acc-=65;s.fila+=65;}
+  const mo=s.fila>1?s.alvoMo:Math.min(s.alvoMo,s.chegada);s.r+=(mo-s.r)*Math.min(1,dt*0.9);
+  s.fila=Math.max(0,s.fila-s.r*dh);s.esp=s.fila/Math.max(s.r,60);
+  const perdaFila=s.esp>8?Math.min(0.25,(s.esp-8)*0.012):0,sobre=Math.max(0,s.r-760)/140*0.06;
+  // caldeira: o bagaço da moenda alimenta a queima; a pilha guarda a sobra
+  const gerado=0.26*s.r;let queima=s.cal*230;if(s.pilha<=0)queima=Math.min(queima,gerado);s.pilha=Math.min(5000,Math.max(0,s.pilha+(gerado-queima)*dh));
+  s.vapor=queima*2.2;const prec=Math.max(1,s.r*0.5);s.fator=s.r<5?1:Math.min(1,s.vapor/prec);
+  s.pres+=((s.r<5&&queima<1?0:66*Math.min(1.05,Math.max(0.35,s.vapor/prec)))-s.pres)*Math.min(1,dt*0.8);
+  s.mw=Math.max(0,s.vapor-prec*s.fator)*0.11+s.r*s.fator*0.012;
+  const atr=ATR*(1-perdaFila)*(1-sobre)*s.fator;const ac=s.r*atr*s.mix/F_AC/1000,et=s.r*atr*(1-s.mix)/F_ET/1000;
+  s.mo+=s.r*dh;s.perda+=s.r*dh*(perdaFila+sobre+(1-s.fator)*0.5);s.ac+=ac*dh;s.et+=et*dh;s.en+=s.mw*dh;
+  s.re+=(ac*s.pa+et*s.pe+s.mw*300)*dh;
+  if(Math.floor(s.h)!==Math.floor(s.ultH)){s.ultH=s.h;const r=()=>(Math.random()-0.5)*0.035;s.pa*=1+r()+(2600-s.pa)/2600*0.05;s.pe*=1+r()+(4100-s.pe)/4100*0.05;}
+  const nc=Math.min(12,Math.round(s.fila/65));if(nc!==fila0){fila0=nc;filaCam.mostrar(nc);}
+  Som.procNivel(Math.min(1,s.r/900));
+  hudT-=dt;if(hudT<=0){hudT=0.12;hud();}
+  return Math.max(0.05,s.r/600);
+ }
+ function hud(){
+  const hh=Math.floor(s.h),mm=Math.floor((s.h-hh)*60);$('#hRel').textContent=`Dia ${s.dia}, ${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+  $('#hMo').textContent=nr(s.mo,0)+' t';$('#hPe').textContent=nr(s.perda,0)+' t';$('#hAc').textContent=nr(s.ac,0)+' t';$('#hEt').textContent=nr(s.et,0)+' m³';$('#hEn').textContent=nr(s.en,0)+' MWh';
+  $('#hRe').textContent='R$ '+nr(s.re/1000,0)+' mil';
+  const va=s.pa/F_AC,ve=s.pe/F_ET,melhor=va>=ve?'açúcar':'etanol',dif=Math.abs(va-ve)/Math.min(va,ve)*100;
+  $('#hPr').innerHTML=`<span>Açúcar <b>R$ ${nr(s.pa,0)}/t</b></span><span>Etanol <b>R$ ${nr(s.pe,0)}/m³</b></span><span class="comp">Hoje rende mais: ${melhor}${dif>=1?` (+${nr(dif,0)}%)`:''}</span>`;
+  G.esp?.por(Math.min(24,s.esp));G.esp?.dig(nr(Math.min(99,s.esp),1)+' h');G.mo?.por(s.r);G.mo?.alvo(s.alvoMo);G.mo?.dig(String(Math.round(s.r)));
+  G.pr?.por(s.pres);G.pr?.dig(String(Math.round(s.pres)));G.mw?.por(s.mw);G.bag?.por(s.pilha);
+  L.mo.set(s.alvoMo);L.mix.set(s.mix*100);L.cal.set(s.cal*100);
+  let m;const ganhaAc=va>=ve;
+  if(s.esp>16)m='A fila está enorme: tem cana esperando mais de 16 horas e perdendo açúcar. Acelere a moenda!';
+  else if(s.esp>8)m='Cana esperando mais de 8 horas no pátio. Acelere a moenda.';
+  else if(s.r>760)m='Moenda sobrecarregada: o bagaço sai com açúcar dentro. Reduza um pouco.';
+  else if(s.fator<0.93)m='Falta vapor: evaporadores e destilaria desaceleram. Queime mais bagaço na caldeira.';
+  else if(s.pilha<300&&s.cal*230>0.26*s.r)m='A pilha de bagaço está acabando. Diminua a queima.';
+  else if(s.fila<1&&s.alvoMo>s.chegada+40)m='O pátio esvaziou: a moenda espera os caminhões. Dá para baixar o ritmo.';
+  else if(dif>=4&&(ganhaAc?s.mix<0.6:s.mix>0.4))m=`Hoje o ${melhor} rende mais. Puxe a alavanca do mix para o lado do ${melhor}.`;
+  else m='Usina em ordem: a fila anda, a caldeira tem vapor e o mix segue o preço. Observe a energia vendida.';
+  if(m!==msgAnt){$('#hMsg').textContent=m;msgAnt=m;}
+ }
+ $('#hRec').onclick=()=>{s=novo();fila0=-1;hud();Som.tocar('clique',0.5);};
+ return{entrar,sair,passo,get ativo(){return ativo;}};
+})();
+
+// ---------- controles ----------
+const modo=m=>{if(st.modo==='ctl'&&m!=='ctl')Ctl.sair();st.modo=m;aplicarModo();
+ if(m==='ctl'){Ctl.entrar();return;}
+ if(m==='exp'){explodir(st.exp);M.root.updateMatrixWorld(true);const f=enquadrar(cantos(M.caixaExp),DIR0,0.92);explodir(st.expAt);voo={t:0,p0:cam.position.clone(),a0:OC.target.clone(),p1:f.p,a1:f.c};}
+ else if(m==='rx'){const b=M.caixa.clone();b.max.y=Math.min(b.max.y,9);const f=enquadrar(cantos(b),B(-0.15,-0.55,0.82).normalize(),0.95);voo={t:0,p0:cam.position.clone(),a0:OC.target.clone(),p1:f.p,a1:f.c};}};
+$('#mTrab').onclick=()=>modo('trab');$('#mExp').onclick=()=>modo('exp');$('#mRx').onclick=()=>modo('rx');$('#mCtl').onclick=()=>modo('ctl');
+$('#exp').oninput=e=>st.exp=+e.target.value;$('#vel').oninput=e=>st.vel=+e.target.value;
+$('#play').onclick=()=>{st.play=!st.play;$('#play').textContent=st.play?'❚❚':'▶';$('#play').setAttribute('aria-label',st.play?'Pausar':'Continuar');};
+$('#reset').onclick=()=>{selecionar(null,false);camInicial();};
+const telaReal=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function marcarCheia(){const on=!!telaReal()||vis.classList.contains('cheia');$('#telaCheia').setAttribute('aria-pressed',on);$('#telaCheia').setAttribute('aria-label',on?'Sair da tela cheia':'Tela cheia');$('#telaCheia').textContent=on?'✕':'⛶';document.body.classList.toggle('tem-cheia',vis.classList.contains('cheia'));tamanho();}
+function alternarCheia(){
+ if(telaReal()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+ if(vis.classList.contains('cheia')){vis.classList.remove('cheia');marcarCheia();return;}
+ const req=vis.requestFullscreen||vis.webkitRequestFullscreen;const falha=()=>{vis.classList.add('cheia');marcarCheia();};
+ if(!req||!(document.fullscreenEnabled||document.webkitFullscreenEnabled))return falha();
+ try{const p=req.call(vis);if(p&&p.catch)p.catch(falha);}catch(_){falha();}
+}
+$('#telaCheia').onclick=alternarCheia;
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,marcarCheia));
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('input,textarea,select,[contenteditable]'))return;
+ if(e.code==='KeyF'){const r=vis.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){e.preventDefault();alternarCheia();}}
+ else if(e.key==='Escape'&&vis.classList.contains('cheia')){vis.classList.remove('cheia');marcarCheia();}});
+
+// ---------- laço ----------
+function tamanho(){const w=vis.clientWidth,h=vis.clientHeight;R.setSize(w,h,false);cam.aspect=w/Math.max(1,h);cam.updateProjectionMatrix();}
+new ResizeObserver(tamanho).observe(vis);
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+{const ATR=137.79,A_MAX=ATR/1.0495;const mix=()=>{const p=+$('#mix').value/100,a=ATR*p/1.0495,e=ATR*(1-p)/1.6913;
+ $('#mixPct').textContent=Math.round(p*100)+'%';$('#bA').style.width=(a/A_MAX*100)+'%';$('#bE').style.width=(e/(ATR/1.6913)*100)+'%';
+ $('#nA').textContent='~'+Math.round(a)+' kg';$('#nE').textContent='~'+Math.round(e)+' L';};$('#mix').oninput=mix;mix();}
+if(reduz){st.vel=0.35;$('#vel').value=0.35;}
+let ult=performance.now();
+function quadro(agora){
+ requestAnimationFrame(quadro);const dt=Math.min(0.05,(agora-ult)/1000);ult=agora;
+ if(M){
+  const alvo=st.modo==='exp'?st.exp:0;st.expAt+=(alvo-st.expAt)*Math.min(1,dt*4);
+  const ctl=st.modo==='ctl';const v=ctl?Ctl.passo(dt):st.play?st.vel:0;st.t+=dt*v;
+  animar(dt,v);explodir(st.expAt);atualizarGotas(dt,v);if(fumaca.g.visible)atualizarFumaca(dt,v);posRotulos();
+ }
+ if(voo&&reduz)voo.t=1;if(voo){voo.t=Math.min(1,voo.t+dt*1.2);const k=voo.t<.5?2*voo.t*voo.t:1-(-2*voo.t+2)**2/2;cam.position.lerpVectors(voo.p0,voo.p1,k);OC.target.lerpVectors(voo.a0,voo.a1,k);if(voo.t>=1)voo=null;}
+ const tt=agora/1000;contornoMat.uniforms.t.value=tt;if(!reduz){ceuMat.uniforms.tempo.value=tt;estudioMat.uniforms.uT.value=tt;}matRX.uniforms.tempo.value=tt;selMats.forEach(m=>m.emissiveIntensity=0.35+0.25*Math.sin(tt*5));OC.update();R.render(S,cam);
+}
+
+// ---------- planta vista de cima (SVG) ----------
+const COR_FLU={Caldo:'#e0a800',Xarope:'#c9801f',Vapor:'#9fb3c2',Vinho:'#d0607a',Etanol:'#3a8cf0',Vinhaca:'#7a4a22',Energia:'#f08c00'};
+function montarEsquema(){
+ const svg=$('#esquema');if(!M)return;const W=800,H=520,pad=20;explodir(0);M.root.updateMatrixWorld(true);
+ const bb=M.caixa;const s=Math.min((W-2*pad)/(bb.max.x-bb.min.x),(H-2*pad)/(bb.max.z-bb.min.z));
+ const X=x=>pad+(x-bb.min.x)*s,Y=z=>pad+(z-bb.min.z)*s;
+ let h=`<rect x="${X(bb.min.x)}" y="${Y(bb.min.z)}" width="${(bb.max.x-bb.min.x)*s}" height="${(bb.max.z-bb.min.z)*s}" rx="10" fill="#8f9a8c" opacity=".25"/>`;
+ const cor={moenda:'#e3a64b',preparo:'#6f9fcf',caldeira:'#d9dcd8',turbogerador:'#4aa37a',dornas:'#e9ece8',colunas:'#c9ced3',tanques:'#e9ece8',evaporadores:'#c9ced3',cozedores:'#4aa37a',armazem:'#f2eee2',controle:'#9cc6dd'};
+ ORDEM.filter(id=>M.comps[id]).forEach(id=>{const b=centroComp(id);h+=`<rect x="${X(b.min.x).toFixed(1)}" y="${Y(b.min.z).toFixed(1)}" width="${((b.max.x-b.min.x)*s).toFixed(1)}" height="${((b.max.z-b.min.z)*s).toFixed(1)}" rx="4" fill="${cor[id]||'#b9c7b4'}" opacity=".75" stroke="#13241a" stroke-opacity=".35"><title>${esc(nomeDe(id))}</title></rect>`;});
+ M.tubos.forEach(o=>{const t=o.name.split('_')[1];const a=o.userData.pontos;const pts=[];for(let i=0;i<a.length;i+=3){const p=B(a[i],a[i+1],a[i+2]);pts.push(`${X(p.x).toFixed(1)},${Y(p.z).toFixed(1)}`);}
+  h+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${COR_FLU[t]||'#888'}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polyline class="fluxo" points="${pts.join(' ')}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 10" style="animation:corre 1.4s linear infinite"/>`;});
+ (C.caminho||[]).forEach(e=>{const id=e.componentes?.find(c=>M.comps[c]);if(!id)return;const c=centroComp(id).getCenter(new THREE.Vector3());const cx=X(c.x),cy=Y(c.z);
+  h+=`<g><circle cx="${cx}" cy="${cy}" r="13" fill="#2c8a3c" stroke="#fff" stroke-width="2"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="600" fill="#fff">${esc(e.etapa)}</text></g>`;});
+ svg.innerHTML=`<style>@keyframes corre{to{stroke-dashoffset:-28}}</style>`+h;
+}
+
+// ---------- mapa da logística (SVG) ----------
+const NOS={usina:[120,215,'🏭','Usina'],industria:[390,85,'🍫','Indústria'],mercado:[600,70,'🛒','Mercado'],porto:[800,140,'⚓','Porto'],base:[400,235,'🛢️','Base'],posto:[640,245,'⛽','Posto'],rede:[400,370,'⚡','Rede'],casa:[660,375,'🏠','Sua casa']};
+const ROTAS=[['acucar','#e0a800',['usina','industria','mercado']],['acucar','#e0a800',['usina','porto']],['etanol','#3a8cf0',['usina','base','posto']],['energia','#f08c00',['usina','rede','casa']]];
+function montarMapa(mostrarElo){
+ const svg=$('#mapa');let h='<style>@keyframes corre2{to{stroke-dashoffset:-30}}</style>';
+ ROTAS.forEach(([r,cor,ids])=>{const d=ids.map((id,i)=>`${i?'L':'M'}${NOS[id][0]} ${NOS[id][1]}`).join(' ');
+  h+=`<path d="${d}" fill="none" stroke="${cor}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 12" style="animation:corre2 1.6s linear infinite"/>`;});
+ h+=`<path d="M760 190 q40 30 110 20" fill="none" stroke="#7fb7e6" stroke-width="18" stroke-linecap="round" opacity=".6"/><text x="830" y="232" font-family="Nunito" font-size="13" fill="#3d6f99" text-anchor="middle">mar</text>`;
+ Object.entries(NOS).forEach(([id,[x,y,ic,nome]])=>{const el=id!=='usina';
+  h+=`<g class="no${el?'':' base'}" data-elo="${id}" ${el?`tabindex="0" role="button" aria-label="${esc(nome)}"`:''}><circle cx="${x}" cy="${y}" r="${el?36:48}" fill="#fff" stroke="#13241a" stroke-opacity=".25" stroke-width="2"/><text x="${x}" y="${y+12}" font-size="${el?32:44}" text-anchor="middle">${ic}</text><text x="${x}" y="${y+(el?56:70)}" font-family="Fredoka" font-size="17" font-weight="600" fill="currentColor" text-anchor="middle">${esc(nome)}</text></g>`;});
+ svg.innerHTML=h;svg.style.color='var(--ink)';
+ svg.querySelectorAll('.no[tabindex]').forEach(g=>{const ir=()=>{mostrarElo(g.dataset.elo);Som.tocar('clique',0.5);};g.addEventListener('click',ir);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ir();}});});
+}
+
+// ---------- conteúdo ----------
+function montarConteudo(){
+ $('#etapas').innerHTML=(C.caminho||[]).map(e=>`<li><button data-etapa="${esc(e.etapa)}"><span class="n">${esc(e.etapa)}</span><span><b>${esc(e.titulo)}</b><span>${esc(e.texto)}</span></span><img src="img/etapa_${String(e.etapa).padStart(2,'0')}.webp" alt="" loading="lazy" width="96" height="96" onerror="this.remove()"></button></li>`).join('');
+ document.querySelectorAll('#etapas button').forEach(b=>b.onclick=()=>{
+  const e=C.caminho.find(x=>String(x.etapa)===b.dataset.etapa);document.querySelectorAll('#etapas button').forEach(x=>x.setAttribute('aria-current',x===b));
+  const ids=(e.componentes||[]).filter(id=>M?.comps[id]);if(!ids.length)return;if(st.modo==='ctl'||st.modo==='exp')modo('trab');
+  selecionar(ids[0],false);focarEm(ids);vis.scrollIntoView({behavior:reduz?'auto':'smooth',block:'center'});});
+ $('#glos').innerHTML=(C.glossario||[]).map(g=>`<div><b>${esc(g.termo)}</b><p>${esc(g.definicao)}</p></div>`).join('');
+ $('#fatos').innerHTML=(C.fatos||[]).map(f=>`<li>${esc(f)}</li>`).join('');
+ const elos={};(C.cadeia||[]).forEach(s=>s.elos.forEach(e=>elos[e.id]={...e,seg:s.titulo}));
+ $('#cad').innerHTML=(C.cadeia||[]).map(s=>`<div class="seg ${esc(s.id)}"><img src="img/cad_${esc(s.id)}.webp" alt="" loading="lazy" width="800" height="400" onerror="this.remove()"><h3>${esc(s.titulo)}<small>${esc(s.sub)}</small></h3>${s.elos.map(e=>`<button data-elo="${esc(e.id)}" aria-pressed="false">${esc(e.nome)}</button>`).join('')}</div>`).join('');
+ const mostrarElo=id=>{const e=elos[id];if(!e)return;document.querySelectorAll('#cad button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.elo===id));document.querySelectorAll('#mapa .no').forEach(g=>g.classList.toggle('on',g.dataset.elo===id));
+  $('#cadInfo').innerHTML=`${e.img?`<img src="${esc(e.img)}" alt="" width="720" height="480" onerror="this.remove()">`:''}<div class="cad-txt"><span class="peq">${esc(e.seg)}</span><h3>${esc(e.nome)}</h3><p>${esc(e.texto)}</p>${e.mais?`<p>${esc(e.mais)}</p>`:''}`+
+   `${e.numero?`<div class="cad-num"><b>${esc(e.numero.valor)}</b><span>${esc(e.numero.rotulo)}</span></div>`:''}${(e.quem||[]).length?`<h4>Quem trabalha aqui</h4><ul class="quem">${e.quem.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}</div>`;};
+ document.querySelectorAll('#cad button').forEach(b=>b.onclick=()=>{mostrarElo(b.dataset.elo);Som.tocar('clique',0.5);});
+ montarMapa(mostrarElo);mostrarElo('porto');window.__mostrarElo=mostrarElo;
+ $('#volta').innerHTML=(C.volta||[]).map(v=>`<div><b>${esc(v.nome)}</b><p>${esc(v.texto)}</p></div>`).join('');
+ $('#fontes').innerHTML=(C.fontes||[]).map(f=>`<li>${/^https?:\/\//.test(f.url||'')?`<a href="${esc(f.url)}">${esc(f.titulo)}</a>`:esc(f.titulo)}</li>`).join('');
+ quiz(0);
+}
+const resp=[];
+function quiz(i){
+ const Q=C.quiz||[];const box=$('#qbox');if(!Q.length){box.innerHTML='<p>Quiz indisponível.</p>';return;}
+ if(i>=Q.length){const ok=resp.filter(Boolean).length;const md=ok>=Q.length*0.9?['ouro','Mestre da usina']:ok>=Q.length*0.6?['prata','Operador da moenda']:['bronze','Aprendiz da usina'];Som.tocar('medalha',0.7);
+  box.innerHTML=`<div class="medalha"><img src="img/medalha_${md[0]}.webp" alt="" width="120" height="120" onerror="this.remove()"><div><span class="peq">Sua medalha</span><h3>${md[1]}</h3><p style="margin:4px 0 0">Você acertou ${ok} de ${Q.length}.</p></div></div><p style="margin:10px 0 0">${ok===Q.length?'Gabaritou! Agora você conhece a usina por dentro.':ok>=Q.length*0.6?'Mandou bem. Reveja no modelo 3D as máquinas das perguntas que errou.':'Que tal seguir as doze etapas da usina e tentar de novo?'}</p><div class="placar">${resp.map(r=>`<i class="${r?'ok':'x'}"></i>`).join('')}</div><button class="btn" id="qre" style="margin-top:14px">Jogar de novo</button>`;$('#qre').onclick=()=>{resp.length=0;quiz(0);};return;}
+ const q=Q[i];
+ box.innerHTML=`<span class="peq">Pergunta ${i+1} de ${Q.length}</span><p class="pg">${esc(q.pergunta)}</p><div class="ops">${q.opcoes.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb"></p><div class="placar">${Q.map((_,k)=>`<i class="${resp[k]===true?'ok':resp[k]===false?'x':''}"></i>`).join('')}</div>`;
+ box.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>{if(box.dataset.feito==='1')return;box.dataset.feito='1';const k=+b.dataset.k,ok=k===q.correta;resp[i]=ok;Som.init();Som.tocar(ok?'acerto':'erro',0.6);
+  box.querySelectorAll('.ops button').forEach(x=>{if(+x.dataset.k===q.correta)x.classList.add('certa');else if(x===b)x.classList.add('errada');});
+  $('#fb').innerHTML=`<b>${ok?'Isso mesmo!':'Quase.'}</b> ${esc(q.explicacao)} ${q.componente&&M?.comps[q.componente]?`<button class="btn" id="qver" style="margin-top:8px">Ver no modelo</button>`:''} <button class="btn" id="qprox" style="margin-top:8px">Próxima</button>`;
+  $('#qprox').onclick=()=>{box.dataset.feito='0';quiz(i+1);};const v=$('#qver');if(v)v.onclick=()=>{if(st.modo==='ctl')modo('trab');selecionar(q.componente);vis.scrollIntoView({behavior:reduz?'auto':'smooth',block:'center'});};});
+}
+
+// ---------- som ----------
+const Som={ctx:null,ligado:true,buf:{},motor:null,ganhoMotor:null,voz:null,
+ init(){if(this.ctx)return;try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+  this.mestre=this.ctx.createGain();this.mestre.connect(this.ctx.destination);this.mestre.gain.value=this.ligado?1:0;},
+ async carregar(n){if(n in this.buf)return this.buf[n];this.buf[n]=null;
+  try{const r=await fetch('sons/'+n+'.mp3');if(!r.ok)return null;this.buf[n]=await this.ctx.decodeAudioData(await r.arrayBuffer());}catch(e){this.buf[n]=null;}return this.buf[n];},
+ async tocar(n,vol=0.8){if(!this.ctx)return null;const b=await this.carregar(n);if(!b)return null;const s=this.ctx.createBufferSource(),g=this.ctx.createGain();s.buffer=b;g.gain.value=vol;s.connect(g).connect(this.mestre);s.start();return s;},
+ async motorLigar(on){if(!this.ctx)return;if(on&&!this.motor){const b=await this.carregar('usina_loop');if(!b||this.motor)return;const s=this.ctx.createBufferSource(),g=this.ctx.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g).connect(this.mestre);s.start();this.motor=s;this.ganhoMotor=g;}
+  if(this.ganhoMotor)this.ganhoMotor.gain.setTargetAtTime(on?0.2:0,this.ctx.currentTime,0.4);},
+ async falar(n,fim){if(this.voz){try{this.voz.onended=null;this.voz.stop();}catch(e){}this.voz=null;}if(!this.ctx)return;const b=await this.carregar(n);if(!b){fim&&fim(false);return;}
+  const s=this.ctx.createBufferSource(),g=this.ctx.createGain();s.buffer=b;g.gain.value=1;s.connect(g).connect(this.mestre);s.onended=()=>{if(this.voz===s){this.voz=null;fim&&fim(true);}};s.start();this.voz=s;
+  if(this.ganhoMotor)this.ganhoMotor.gain.setTargetAtTime(0.06,this.ctx.currentTime,0.2);},
+ async procLigar(){if(!this.ctx||this.proc||this.procCarr)return;this.procCarr=true;const b=await this.carregar('processamento_loop');this.procCarr=false;if(!b||this.proc)return;const s=this.ctx.createBufferSource(),g=this.ctx.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g).connect(this.mestre);s.start();this.proc=s;this.ganhoProc=g;},
+ procNivel(k){if(!this.ctx)return;if(!this.proc){if(k>0.01)this.procLigar();return;}const t=this.ctx.currentTime;this.ganhoProc.gain.setTargetAtTime(k>0.01?0.06+k*0.36:0,t,0.25);this.proc.playbackRate.setTargetAtTime(0.7+k*0.6,t,0.3);},
+ calar(){if(this.voz){try{this.voz.onended=null;this.voz.stop();}catch(e){}this.voz=null;}},
+ alternar(){this.ligado=!this.ligado;try{localStorage.setItem('usina_som',this.ligado?'1':'0');}catch(e){}if(this.mestre)this.mestre.gain.setTargetAtTime(this.ligado?1:0,this.ctx.currentTime,0.05);pintarSom();}};
+try{Som.ligado=localStorage.getItem('usina_som')!=='0';}catch(e){}
+const ICO_SOM='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const ICO_MUDO='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function pintarSom(){const b=$('#somBtn');b.setAttribute('aria-pressed',Som.ligado);b.setAttribute('aria-label',Som.ligado?'Desligar o som':'Ligar o som');b.innerHTML=Som.ligado?ICO_SOM:ICO_MUDO;}
+pintarSom();$('#somBtn').onclick=()=>{Som.init();Som.alternar();};
+const acordar=()=>{Som.init();if(Som.ctx?.state==='suspended')Som.ctx.resume();Som.motorLigar(st.modo==='ctl'||st.modo==='trab'&&st.play);};
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,acordar,{once:true,capture:true}));
+['mTrab','mExp','mRx','mCtl'].forEach((b,i)=>$('#'+b).addEventListener('click',()=>{Som.init();Som.tocar(['modo_trabalhar','modo_explodir','modo_raiox','modo_trabalhar'][i],0.7);Som.motorLigar(i===3||i===0&&st.play);}));
+$('#play').addEventListener('click',()=>Som.motorLigar(st.modo==='trab'&&st.play));
+document.addEventListener('click',e=>{const b=e.target.closest('.lista button,.rot,.etapas button,.nav button');if(b)Som.tocar('clique',0.35);});
+const _sel=selecionar;selecionar=function(id,f){_sel(id,f);if(id&&Som.ctx&&passo<0)Som.tocar('comp_'+id,0.75);};
+
+// ---------- passeio guiado ----------
+const PASSOS=[
+ {alvo:'#vis',img:'img/boas_vindas.webp',t:'Bem-vindo à usina',acao:()=>{modo('trab');selecionar(null,false);camInicial();}},
+ {alvo:'#vis',t:'Gire e chegue perto'},
+ {alvo:'.modos',t:'Desmonte a usina',acao:()=>modo('exp')},
+ {alvo:'#ficha',t:'A ficha de cada máquina',acao:()=>selecionar('moenda')},
+ {alvo:'.modos',t:'Raio-X dos fluxos',acao:()=>{selecionar(null,false);modo('rx');}},
+ {alvo:'.modos',t:'Sala de controle',acao:()=>modo('trab')},
+ {alvo:'#caminho',t:'Doze etapas'},
+ {alvo:'#cadeia',t:'Da usina até você'},
+ {alvo:'#quiz',t:'Hora do desafio'}];
+let FALAS=[];let passo=-1;
+function irPasso(i){
+ document.querySelectorAll('.tour-alvo').forEach(e=>e.classList.remove('tour-alvo'));Som.calar();
+ if(i<0||i>=PASSOS.length){const aberto=passo>=0;passo=-1;$('#tour').hidden=true;if(aberto)$('#tourBtn').focus();try{localStorage.setItem('usina_tour','1');}catch(e){}return;}
+ passo=i;const p=PASSOS[i];$('#tour').hidden=false;$('#tourN').textContent=`Passo ${i+1} de ${PASSOS.length}`;$('#tourT').textContent=p.t;$('#tourP').textContent=FALAS[i]||'';
+ const im=$('#tourImg');im.hidden=!p.img;if(p.img){im.src=p.img;im.onerror=()=>{im.hidden=true;};}
+ $('#tourVolta').disabled=i===0;$('#tourProx').textContent=i===PASSOS.length-1?'Concluir':'Próximo';
+ const a=$(p.alvo);if(a){a.classList.add('tour-alvo');a.scrollIntoView({behavior:reduz?'auto':'smooth',block:'center'});}
+ $('#tourProx').focus({preventScroll:true});p.acao&&p.acao();Som.falar('onb_'+String(i+1).padStart(2,'0'));
+}
+try{if(!localStorage.getItem('usina_tour'))$('#tourBtn').classList.add('pulsa');}catch(e){}
+$('#tourBtn').onclick=()=>{Som.init();Som.ctx?.resume?.();irPasso(0);};
+$('#tourProx').onclick=()=>irPasso(passo+1);$('#tourVolta').onclick=()=>irPasso(passo-1);$('#tourSair').onclick=()=>irPasso(-1);
+addEventListener('keydown',e=>{if(passo<0)return;if(e.key==='Escape')irPasso(-1);if(e.key==='ArrowRight')irPasso(passo+1);if(e.key==='ArrowLeft')irPasso(passo-1);});
+
+// ---------- início ----------
+// ?ver=moenda|acucar|etanol|energia|voce : entrada vinda da colhedora (elos depois da porteira)
+const VER={moenda:['moenda'],acucar:['cozedores','centrifugas','secador'],etanol:['dornas','colunas'],energia:['caldeira','turbogerador','subestacao'],voce:null};
+function abrirVer(){const v=new URLSearchParams(location.search).get('ver');if(!v||!(v in VER))return;
+ if(VER[v]){selecionar(VER[v][0],false);focarEm(VER[v]);vis.scrollIntoView({block:'center'});}else{$('#cadeia').scrollIntoView();window.__mostrarElo?.('casa');}}
+fetch('data/falas_passeio.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{FALAS=j;}).catch(()=>{});
+let conteudoOk=false,modeloOk=false;const pronto=()=>{if(conteudoOk&&modeloOk)abrirVer();};
+fetch('data/conteudo.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{C=j;montarConteudo();if(M){montarRotulos();selecionar(st.sel,false);montarEsquema();}conteudoOk=true;pronto();}).catch(e=>console.error('conteúdo',e));
+camInicial();voo.t=1;cam.position.copy(voo.p1);OC.target.copy(voo.a1);voo=null;
+carregar().then(m=>{M=m;S.add(M.root);R.compile(S,cam);montarGotas();montarRotulos();aplicarModo();montarEsquema();selecionar(null,false);
+ tamanho();camInicial();voo.t=1;cam.position.copy(voo.p1);OC.target.copy(voo.a1);voo=null;$('#carga').hidden=true;modeloOk=true;pronto();})
+ .catch(e=>{console.error(e);$('#carga').firstChild.textContent='Não foi possível carregar o modelo 3D.';});
+requestAnimationFrame(quadro);
+}
+</script>

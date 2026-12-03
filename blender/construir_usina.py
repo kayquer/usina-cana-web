@@ -88,7 +88,10 @@ def pernas(nome, pai, cx, cy, r, z_top, m=ACOE, n=4, esp=0.12):
                 (cx + r * math.cos(a), cy + r * math.sin(a), z_top), esp, m, pai, seg=8)
 
 def cano(nome, pts, r, m, pai=RAIZ):
-    return g.tubo_curva(nome, pts, r, m, pai)
+    ob = g.tubo_curva(nome, pts, r, m, pai)
+    if nome.startswith("Fluxo_"):  # trajeto para as gotas animadas na página (coordenadas do Blender)
+        ob["pontos"] = [round(v, 3) for p in pts for v in p]
+    return ob
 
 def parede_corte(nome, p0, p1, h, esp, m, pai):
     """Parede baixa de maquete entre dois pontos no chão, com faixa laranja no topo (o 'corte')."""
@@ -222,15 +225,15 @@ g.barra("Moenda_Embebicao", (5.0, -1.3, 4.0), (5.0, 1.3, 4.0), 0.09, ACO, moe)
 g.barra("Moenda_Embebicao_Agua", (5.0, 1.3, 4.0), (5.0, 1.3, 6.0), 0.09, ACO, moe)
 
 # esteira de bagaço: da saída da moenda (x 6.5, y 4.5) até a caldeira (x -2, y -10), em duas pernas
-bag = V("Caldeira_Esteira_Bagaco", (0, 0, 0))
-g.caixa("Caldeira_Esteira_Bagaco_Calha1", (1.4, 9.5, 0.3), (7.2, -0.2, 3.4), ACOE, bag)
-g.caixa("Caldeira_Esteira_Bagaco_Leito1", (1.0, 9.3, 0.12), (7.2, -0.2, 3.6), BAG, bag)
-g.caixa("Caldeira_Esteira_Bagaco_Calha2", (9.0, 1.4, 0.3), (2.8, -5.0, 6.0), ACOE, bag, rot=(0, math.radians(-16), 0))
-g.caixa("Caldeira_Esteira_Bagaco_Leito2", (8.8, 1.0, 0.12), (2.8, -5.0, 6.2), BAG, bag, rot=(0, math.radians(-16), 0))
+bag = V("Bagaco_Esteira", (0, 0, 0))
+g.caixa("Bagaco_Esteira_Calha1", (1.4, 9.5, 0.3), (7.2, -0.2, 3.4), ACOE, bag)
+g.caixa("Bagaco_Esteira_Leito1", (1.0, 9.3, 0.12), (7.2, -0.2, 3.6), BAG, bag)
+g.caixa("Bagaco_Esteira_Calha2", (9.0, 1.4, 0.3), (2.8, -5.0, 6.0), ACOE, bag, rot=(0, math.radians(-16), 0))
+g.caixa("Bagaco_Esteira_Leito2", (8.8, 1.0, 0.12), (2.8, -5.0, 6.2), BAG, bag, rot=(0, math.radians(-16), 0))
 for i, (x, y, h) in enumerate(((7.2, 3.5, 3.3), (7.2, -3.8, 3.3), (6.6, -5.0, 4.4), (2.0, -5.0, 6.3))):
-    g.caixa(f"Caldeira_Esteira_Pilar{i}", (0.3, 0.3, h), (x, y, h / 2), ACOE, bag)
+    g.caixa(f"Bagaco_Pilar{i}", (0.3, 0.3, h), (x, y, h / 2), ACOE, bag)
 # pilha de bagaço (estoque para a entressafra)
-pil = bpy.data.objects.get("Caldeira_Pilha_Bagaco") or g.cilindro("Caldeira_Pilha_Bagaco", 3.2, 2.6, (-13.0, -14.0, 1.3), BAG, RAIZ, seg=10)
+pil = bpy.data.objects.get("Bagaco_Pilha") or g.cilindro("Bagaco_Pilha", 3.2, 2.6, (-13.0, -14.0, 1.3), BAG, RAIZ, seg=10)
 pil.data = cone_me("Pilha_Bagaco_Me", 3.6, 0.6, 2.6, 10)
 
 # =====================================================================
