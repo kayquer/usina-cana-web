@@ -1,0 +1,344 @@
+{
+ "componentes": {
+  "balanca": {
+   "nome": "Balança e sonda",
+   "resumo": "Pesa o caminhão e tira uma amostra da cana para medir o açúcar.",
+   "oQueFaz": "Todo caminhão de cana passa pela balança na entrada da usina. Uma sonda fura a carga e tira uma amostra, que vai ao laboratório. É assim que a usina sabe quanto açúcar chegou.",
+   "comoFunciona": "A balança pesa o caminhão cheio e, depois da descarga, vazio. A diferença é o peso da cana. No laboratório, a amostra é prensada e o caldo é analisado para calcular o ATR, os açúcares que a usina consegue aproveitar.",
+   "numeros": [{"rotulo": "ATR médio no Centro-Sul, safra 2025/26", "valor": "137,79 kg por tonelada de cana"}],
+   "curiosidade": "O produtor não recebe só pelo peso: recebe pelo açúcar que entregou. Cana boa e limpa vale mais.",
+   "etapa": 1
+  },
+  "descarga": {
+   "nome": "Tombador de caminhão",
+   "resumo": "Inclina a carreta e despeja a cana picada na mesa alimentadora.",
+   "oQueFaz": "Recebe os caminhões e despeja a cana de uma vez, sem que ninguém precise descarregar com a mão.",
+   "comoFunciona": "A carreta para sobre uma plataforma que se inclina de lado. A cana escorrega para a mesa alimentadora. O caminhão sai vazio e volta para o canavial.",
+   "numeros": [],
+   "curiosidade": "A usina não estoca cana. Os caminhões chegam o dia inteiro, e a descarga precisa acompanhar o ritmo da moenda.",
+   "etapa": 2
+  },
+  "mesa": {
+   "nome": "Mesa alimentadora e esteira",
+   "resumo": "Espalha a cana e leva tudo, num fluxo constante, até o preparo.",
+   "oQueFaz": "Controla quanta cana entra na usina por minuto. Se entrar demais, a moenda engasga. Se entrar de menos, a usina fica parada.",
+   "comoFunciona": "Correntes com taliscas arrastam a cana pela mesa inclinada e despejam numa esteira metálica. Na mesa, jatos de água ou ar podem tirar parte da terra antes de a cana seguir.",
+   "numeros": [],
+   "curiosidade": "Na cana colhida crua, a limpeza a seco é comum, porque lavar cana picada também lava açúcar.",
+   "etapa": 2
+  },
+  "preparo": {
+   "nome": "Picador e desfibrador",
+   "resumo": "Desmancha a cana em fiapos para o caldo sair com facilidade.",
+   "oQueFaz": "Abre as células da cana, onde fica o caldo. Quanto mais células abertas, mais caldo a moenda consegue tirar.",
+   "comoFunciona": "Facas giratórias cortam a cana em pedaços menores. Depois, o desfibrador bate os pedaços contra uma placa com martelos que giram muito rápido, até virarem uma massa de fibras.",
+   "numeros": [{"rotulo": "Índice de preparo", "valor": "de 90% a 94% das células abertas (Embrapa)"}],
+   "curiosidade": "Um bom preparo é como mastigar bem: facilita todo o resto.",
+   "etapa": 3
+  },
+  "moenda": {
+   "nome": "Moenda (ternos de rolos)",
+   "resumo": "Espreme a cana várias vezes seguidas e separa o caldo do bagaço.",
+   "oQueFaz": "Tira o caldo da cana. O que sai é o caldo doce; o que sobra é o bagaço, a fibra, que vai para a caldeira.",
+   "comoFunciona": "Cada terno tem três rolos grandes que apertam a cana, e um quarto rolo ajuda a empurrar. A cana passa por vários ternos em fila. No último terno, a usina joga água morna no bagaço, e esse caldo fraco volta para os ternos de trás para lavar o açúcar que ficou: é a embebição.",
+   "numeros": [
+    {"rotulo": "Ternos em série", "valor": "de 4 a 7"},
+    {"rotulo": "Extração no primeiro terno", "valor": "cerca de 70% do açúcar"},
+    {"rotulo": "Extração total", "valor": "de 94% a 97% do açúcar da cana"},
+    {"rotulo": "Água da embebição", "valor": "em torno de 70 °C"}
+   ],
+   "curiosidade": "Algumas usinas usam um difusor em vez da moenda: a cana desfibrada é lavada com água quente até soltar o açúcar. No Brasil, a moenda é muito mais comum.",
+   "etapa": 4
+  },
+  "tratamento": {
+   "nome": "Aquecedores e decantador",
+   "resumo": "Limpa o caldo: aquece, junta as impurezas e deixa elas afundarem.",
+   "oQueFaz": "Tira terra, pedacinhos de fibra e outras impurezas do caldo antes de ele virar açúcar ou etanol.",
+   "comoFunciona": "O caldo recebe cal, que ajuda as impurezas a se juntarem, e é aquecido. No decantador, um tanque grande e calmo, o caldo limpo fica em cima e o lodo afunda.",
+   "numeros": [
+    {"rotulo": "Temperatura do caldo", "valor": "até 105 °C"},
+    {"rotulo": "Tempo no decantador", "valor": "de 15 minutos a 4 horas"}
+   ],
+   "curiosidade": "Aquecer o caldo também mata micróbios que comeriam o açúcar.",
+   "etapa": 5
+  },
+  "filtro": {
+   "nome": "Filtro de lodo",
+   "resumo": "Recupera o caldo que ficou no lodo e forma a torta de filtro.",
+   "oQueFaz": "O lodo do decantador ainda tem caldo. O filtro separa esse caldo, que volta ao processo, da parte sólida.",
+   "comoFunciona": "Um tambor que gira devagar puxa o líquido por uma tela. A parte sólida gruda por fora e é raspada: essa é a torta de filtro.",
+   "numeros": [],
+   "curiosidade": "A torta de filtro tem fósforo e matéria orgânica. Ela volta ao canavial como adubo, muito usada no plantio.",
+   "etapa": 5
+  },
+  "evaporadores": {
+   "nome": "Evaporadores",
+   "resumo": "Fervem o caldo para tirar água e transformá-lo em xarope.",
+   "oQueFaz": "O caldo limpo é quase todo água. Os evaporadores tiram a maior parte dessa água e deixam um xarope grosso.",
+   "comoFunciona": "Vários evaporadores trabalham em fila. O vapor que sai do caldo fervendo num deles aquece o próximo. Assim a usina reaproveita o calor e gasta menos vapor da caldeira.",
+   "numeros": [],
+   "curiosidade": "Reaproveitar o vapor de um evaporador no outro é um truque antigo de economia de energia, usado em muitas indústrias.",
+   "etapa": 6
+  },
+  "cozedores": {
+   "nome": "Cozedores",
+   "resumo": "Cozinham o xarope até nascerem os cristais de açúcar.",
+   "oQueFaz": "Transformam o xarope numa massa com cristais de açúcar misturados com mel, chamada massa cozida.",
+   "comoFunciona": "O xarope ferve em tanques fechados com pouca pressão, o que deixa a fervura acontecer numa temperatura mais baixa. A usina coloca cristais bem pequenos, que crescem enquanto o xarope engrossa.",
+   "numeros": [],
+   "curiosidade": "Ferver com menos pressão evita que o açúcar queime e vire caramelo.",
+   "etapa": 7
+  },
+  "centrifugas": {
+   "nome": "Centrífugas",
+   "resumo": "Giram muito rápido e separam os cristais de açúcar do mel.",
+   "oQueFaz": "Separam o açúcar, que fica preso numa tela, do mel, que passa pela tela.",
+   "comoFunciona": "A massa cozida entra num cesto com furinhos que gira em alta velocidade. O mel é jogado para fora pelos furos e os cristais ficam no cesto. Um jato de água lava os cristais.",
+   "numeros": [],
+   "curiosidade": "O mel que sobra ainda tem açúcar. Ele vai para a fermentação e vira etanol, então quase nada se perde.",
+   "etapa": 8
+  },
+  "secador": {
+   "nome": "Secador de açúcar",
+   "resumo": "Seca e esfria o açúcar antes de ele ir para o armazém.",
+   "oQueFaz": "Tira a umidade que sobrou nos cristais, para o açúcar não empedrar nem estragar.",
+   "comoFunciona": "O açúcar úmido passa por um tambor que gira enquanto ar quente atravessa os cristais. Depois o ar frio esfria o açúcar.",
+   "numeros": [],
+   "curiosidade": "Açúcar que sai úmido do secador vira um bloco duro no armazém.",
+   "etapa": 8
+  },
+  "dornas": {
+   "nome": "Dornas de fermentação",
+   "resumo": "Tanques onde as leveduras transformam o açúcar em etanol.",
+   "oQueFaz": "Recebem o mosto, uma mistura de caldo e mel, e as leveduras. As leveduras comem o açúcar e soltam etanol e gás carbônico. O resultado é o vinho, um líquido com álcool.",
+   "comoFunciona": "As leveduras trabalham por algumas horas em tanques grandes. Depois, uma centrífuga separa as leveduras do vinho. Elas recebem um banho ácido para matar bactérias e voltam às dornas para fermentar de novo.",
+   "numeros": [
+    {"rotulo": "Tempo de fermentação", "valor": "de 4 a 10 horas"},
+    {"rotulo": "Temperatura do mosto na entrada", "valor": "de 28 a 32 °C"},
+    {"rotulo": "Leveduras que não voltam às dornas", "valor": "cerca de 10%; viram ração animal"}
+   ],
+   "curiosidade": "É o mesmo fungo que faz o pão crescer. No pão, o gás é que interessa; na usina, é o álcool.",
+   "etapa": 9
+  },
+  "colunas": {
+   "nome": "Colunas de destilação",
+   "resumo": "Separam o etanol da água do vinho e deixam a vinhaça.",
+   "oQueFaz": "Aquecem o vinho e separam o etanol, que ferve antes da água. Do fundo sai a vinhaça, que volta ao canavial como adubo.",
+   "comoFunciona": "O vinho entra em colunas altas cheias de pratos. O vapor sobe e fica cada vez mais rico em etanol. No alto sai o etanol hidratado. Para fazer o anidro, a usina tira quase toda a água que restou, por exemplo com uma peneira molecular.",
+   "numeros": [
+    {"rotulo": "Etanol hidratado (vai para o tanque do carro)", "valor": "de 92,5% a 94,6% de álcool em massa (ANP)"},
+    {"rotulo": "Etanol anidro (misturado na gasolina)", "valor": "pelo menos 99,3% de álcool em massa (ANP)"},
+    {"rotulo": "Vinhaça", "valor": "de 8 a 15 litros por litro de etanol (Embrapa; FGV)"}
+   ],
+   "curiosidade": "O etanol da bomba do posto é o hidratado. O anidro você não vê: ele já vem misturado na gasolina.",
+   "etapa": 10
+  },
+  "caldeira": {
+   "nome": "Caldeira a bagaço",
+   "resumo": "Queima o bagaço e produz vapor para toda a usina.",
+   "oQueFaz": "Transforma o bagaço, que seria lixo, em vapor de alta pressão. Esse vapor move as turbinas e aquece o caldo.",
+   "comoFunciona": "O bagaço entra na fornalha e queima. O calor ferve a água que corre em centenas de tubos nas paredes da caldeira. O vapor sai muito quente e com pressão alta.",
+   "numeros": [
+    {"rotulo": "Caldeiras modernas", "valor": "de 65 a 90 bar e de 480 a 520 °C"},
+    {"rotulo": "Caldeiras antigas", "valor": "cerca de 22 bar e 300 °C"},
+    {"rotulo": "Bagaço por tonelada de cana", "valor": "de 240 a 280 kg, com cerca de 50% de água"}
+   ],
+   "curiosidade": "Caldeiras de pressão mais alta tiram mais energia do mesmo bagaço. Por isso as usinas modernas vendem muito mais eletricidade.",
+   "etapa": 11
+  },
+  "turbogerador": {
+   "nome": "Turbina e gerador",
+   "resumo": "O vapor gira a turbina, que gira o gerador e produz eletricidade.",
+   "oQueFaz": "Produz a eletricidade que a usina usa. O que sobra é vendido para a rede elétrica.",
+   "comoFunciona": "O vapor bate nas pás da turbina e a faz girar muito rápido. O eixo da turbina gira o gerador. O vapor que sai da turbina ainda está quente e vai aquecer o caldo e os evaporadores: isso se chama cogeração.",
+   "numeros": [
+    {"rotulo": "Eletricidade vendida por tonelada de cana em SP (safra 2024/25)", "valor": "31 kWh, em média (UNICA)"},
+    {"rotulo": "Em usinas otimizadas", "valor": "de 88 a 160 kWh por tonelada (Novacana)"}
+   ],
+   "curiosidade": "Cogeração quer dizer gerar duas coisas com o mesmo combustível: eletricidade e calor.",
+   "etapa": 11
+  },
+  "subestacao": {
+   "nome": "Subestação",
+   "resumo": "Aumenta a tensão da eletricidade e liga a usina à rede.",
+   "oQueFaz": "Entrega à rede elétrica a energia que a usina não usou.",
+   "comoFunciona": "Transformadores elevam a tensão para a energia viajar longe pelas linhas de transmissão sem perder muito no caminho.",
+   "numeros": [{"rotulo": "Bioeletricidade da cana entregue à rede em 2025", "valor": "20.409 GWh, como 9,6 milhões de casas num ano (UNICA)"}],
+   "curiosidade": "A safra da cana vai de abril a novembro, justamente na época seca, quando os reservatórios das hidrelétricas estão mais baixos.",
+   "etapa": 11
+  },
+  "armazem": {
+   "nome": "Armazém de açúcar",
+   "resumo": "Guarda o açúcar a granel ou ensacado até ele sair da usina.",
+   "oQueFaz": "Recebe o açúcar seco e guarda até os caminhões ou trens levarem para o porto ou para a indústria.",
+   "comoFunciona": "Esteiras levam o açúcar para montes enormes num galpão coberto, ou para máquinas que enchem sacos de 50 kg e big bags de mais de uma tonelada.",
+   "numeros": [{"rotulo": "Açúcar exportado pelo Brasil em 2025", "valor": "33,8 milhões de toneladas (Secex)"}],
+   "curiosidade": "Muito do açúcar exportado é bruto: ele é refinado no país que compra.",
+   "etapa": 12
+  },
+  "tanques": {
+   "nome": "Tanques de etanol",
+   "resumo": "Guardam o etanol hidratado e o anidro até a distribuidora buscar.",
+   "oQueFaz": "Armazenam o etanol produzido na safra. Parte dele é vendida durante a entressafra.",
+   "comoFunciona": "O etanol é medido e guardado em tanques grandes. Caminhões-tanque carregam numa plataforma e levam para as bases das distribuidoras.",
+   "numeros": [],
+   "curiosidade": "Em São Paulo e Minas Gerais, uma parte do etanol viaja por um duto de cerca de 1,1 mil km, em vez de ir de caminhão.",
+   "etapa": 12
+  },
+  "controle": {
+   "nome": "Sala de controle",
+   "resumo": "De onde os operadores acompanham e comandam toda a usina.",
+   "oQueFaz": "Mostra em telas a moagem, os níveis dos tanques, as temperaturas e a pressão da caldeira. Os operadores ajustam a usina dali.",
+   "comoFunciona": "Sensores espalhados pela usina mandam medidas para os computadores da sala. Os operadores mudam velocidades, válvulas e o caminho do caldo entre açúcar e etanol.",
+   "numeros": [],
+   "curiosidade": "No modo Sala de controle, você opera a usina como os operadores fazem.",
+   "etapa": null
+  }
+ },
+ "caminho": [
+  {"etapa": 1, "titulo": "Chegar e pesar", "componentes": ["balanca"], "texto": "O caminhão de cana passa pela balança e uma sonda tira uma amostra da carga. O laboratório mede o açúcar, e o produtor recebe pelo ATR que entregou."},
+  {"etapa": 2, "titulo": "Descarregar", "componentes": ["descarga", "mesa"], "texto": "O tombador inclina a carreta e a cana cai na mesa alimentadora. A esteira leva a cana num fluxo constante, porque a usina mói sem parar e não estoca cana."},
+  {"etapa": 3, "titulo": "Preparar", "componentes": ["preparo"], "texto": "O picador e o desfibrador desmancham a cana em fiapos. Com as células abertas, o caldo sai com facilidade na moenda."},
+  {"etapa": 4, "titulo": "Moer", "componentes": ["moenda"], "texto": "Os ternos de rolos espremem a cana várias vezes. Sai o caldo doce e sobra o bagaço, que vai para a caldeira. A água morna da embebição lava o açúcar que ficou no bagaço."},
+  {"etapa": 5, "titulo": "Limpar o caldo", "componentes": ["tratamento", "filtro"], "texto": "O caldo recebe cal, é aquecido e descansa no decantador. O lodo afunda e passa pelo filtro, que forma a torta de filtro, um adubo para o canavial."},
+  {"etapa": 6, "titulo": "Evaporar", "componentes": ["evaporadores"], "texto": "Os evaporadores fervem o caldo em fila e tiram a maior parte da água. O caldo vira um xarope grosso."},
+  {"etapa": 7, "titulo": "Cozinhar e cristalizar", "componentes": ["cozedores"], "texto": "Nos cozedores, o xarope ferve com pouca pressão e os cristais de açúcar crescem. Sai a massa cozida, cristais misturados com mel."},
+  {"etapa": 8, "titulo": "Centrifugar e secar", "componentes": ["centrifugas", "secador"], "texto": "As centrífugas separam os cristais do mel. O açúcar é seco e esfriado. O mel ainda tem açúcar e segue para virar etanol."},
+  {"etapa": 9, "titulo": "Fermentar", "componentes": ["dornas"], "texto": "Nas dornas, as leveduras comem o açúcar do caldo e do mel e soltam etanol e gás carbônico. Em 4 a 10 horas, o mosto vira vinho. As leveduras são recuperadas e voltam ao trabalho."},
+  {"etapa": 10, "titulo": "Destilar", "componentes": ["colunas"], "texto": "As colunas aquecem o vinho e separam o etanol da água. Sai o etanol hidratado, que vai para o carro, e o anidro, que vai na gasolina. A vinhaça volta ao canavial como adubo."},
+  {"etapa": 11, "titulo": "Gerar vapor e energia", "componentes": ["caldeira", "turbogerador", "subestacao"], "texto": "O bagaço queima na caldeira e vira vapor. O vapor gira a turbina e o gerador e depois ainda aquece o caldo. A eletricidade que sobra vai para a rede."},
+  {"etapa": 12, "titulo": "Sair da usina", "componentes": ["armazem", "tanques"], "texto": "O açúcar sai do armazém para o porto e para a indústria. O etanol sai dos tanques para as bases das distribuidoras e dali para os postos."}
+ ],
+ "cadeia": [
+  {
+   "id": "acucar",
+   "titulo": "Açúcar",
+   "sub": "do armazém até a sua mesa",
+   "elos": [
+    {"id": "porto", "nome": "Porto", "texto": "A maior parte do açúcar brasileiro é exportada. Trens e caminhões levam o açúcar até os portos, e navios levam para outros países.", "mais": "Em 2025, o Brasil exportou 33,8 milhões de toneladas de açúcar. O porto de Santos, em São Paulo, embarcou cerca de 69% desse total, e Paranaguá, no Paraná, foi o segundo. Os maiores compradores foram China, Índia e Argélia.", "quem": ["Maquinista de trem", "Operador portuário", "Estivador"], "numero": {"valor": "33,8 mi t", "rotulo": "de açúcar exportadas em 2025, por cerca de US$ 14,1 bilhões (Secex, via MAPA)"}, "img": "img/elo_porto.webp"},
+    {"id": "industria", "nome": "Indústria de alimentos", "texto": "Fábricas de refrigerante, chocolate, biscoito e doce compram açúcar em grande quantidade.", "mais": "Parte do açúcar vendido no Brasil vai direto para a indústria, em big bags ou a granel. Ela usa o açúcar para adoçar e também para dar textura e conservar alimentos, como geleias.", "quem": ["Engenheiro de alimentos", "Operador de produção", "Técnico de qualidade"], "img": "img/elo_industria.webp"},
+    {"id": "mercado", "nome": "Mercado", "texto": "O açúcar refinado e o cristal chegam empacotados às prateleiras.", "mais": "Antes de chegar ao mercado, o açúcar pode passar por uma refinaria, que dissolve, limpa e cristaliza de novo para deixá-lo bem branco e fino. Depois é empacotado em sacos de 1 ou 5 kg.", "quem": ["Repositor", "Motorista de entrega", "Comprador do mercado"], "img": "img/elo_mercado.webp"}
+   ]
+  },
+  {
+   "id": "etanol",
+   "titulo": "Etanol",
+   "sub": "do tanque da usina até o carro",
+   "elos": [
+    {"id": "base", "nome": "Base distribuidora", "texto": "As distribuidoras compram o etanol das usinas e guardam em bases. Ali o anidro é misturado na gasolina.", "mais": "O Brasil tinha 308 bases de distribuição de combustíveis no fim de 2025. O etanol chega a elas de caminhão-tanque ou por duto: um etanolduto de cerca de 1,1 mil km liga regiões produtoras de Minas Gerais e São Paulo a Paulínia e à Grande São Paulo.", "quem": ["Operador de base", "Motorista de caminhão-tanque", "Técnico de laboratório"], "numero": {"valor": "308", "rotulo": "bases de distribuição de combustíveis no Brasil no fim de 2025 (ANP)"}, "img": "img/elo_base.webp"},
+    {"id": "posto", "nome": "Posto", "texto": "No posto, o etanol hidratado vai para a bomba de etanol. O anidro chega misturado na gasolina.", "mais": "Desde 1º de agosto de 2026, toda gasolina vendida no Brasil tem 32% de etanol anidro, a mistura E32. Antes eram 30%. O país tinha 45.879 postos no fim de 2025.", "quem": ["Frentista", "Gerente de posto", "Fiscal da ANP"], "numero": {"valor": "32%", "rotulo": "de etanol na gasolina desde 1º de agosto de 2026 (E32, Agência Gov)"}, "img": "img/elo_posto.webp"},
+    {"id": "carro", "nome": "Carro flex", "texto": "O carro flex anda com etanol, gasolina ou qualquer mistura dos dois.", "mais": "O computador do motor percebe, pela queima, quanto etanol há no tanque e ajusta a injeção. Em 2025 circulavam no Brasil cerca de 37,9 milhões de veículos flex, contra 4,7 milhões só a gasolina.", "quem": ["Motorista", "Mecânico", "Engenheiro automotivo"], "numero": {"valor": "37,9 mi", "rotulo": "de veículos flex circulando no Brasil em 2025 (Sindipeças, via Jornal de Brasília)"}, "img": "img/elo_carro.webp"}
+   ]
+  },
+  {
+   "id": "energia",
+   "titulo": "Energia",
+   "sub": "da caldeira até a tomada",
+   "elos": [
+    {"id": "rede", "nome": "Rede elétrica", "texto": "A eletricidade que a usina não usa entra nas linhas de transmissão e se junta à energia das hidrelétricas, dos parques eólicos e das usinas solares.", "mais": "Em 2025, o bagaço e a palha da cana entregaram 20.409 GWh à rede, quase 4% do consumo de eletricidade do país e 72,4% de toda a bioeletricidade. Em junho de 2026, as usinas de biomassa da cana somavam 12.758 MW instalados, mais que a hidrelétrica de Belo Monte.", "quem": ["Eletricista de linha", "Operador do sistema elétrico", "Engenheiro eletricista"], "numero": {"valor": "20.409 GWh", "rotulo": "entregues à rede em 2025 pelo bagaço e pela palha da cana (UNICA)"}, "img": "img/elo_rede.webp"},
+    {"id": "casa", "nome": "Sua casa", "texto": "A energia do bagaço acende lâmpadas e liga geladeiras em cidades longe da usina.", "mais": "A eletricidade que a cana entregou à rede em 2025 daria para abastecer cerca de 9,6 milhões de casas por um ano, ou 29 milhões de pessoas. Quase 87% dessa energia foi gerada entre maio e novembro, a época seca.", "quem": ["Eletricista", "Leiturista", "Você"], "numero": {"valor": "9,6 mi", "rotulo": "de casas por um ano equivalem à eletricidade da cana em 2025 (UNICA)"}, "img": "img/elo_casa.webp"}
+   ]
+  }
+ ],
+ "mapa": [
+  {"id": "usina", "nome": "Usina", "rota": null, "texto": "A cana vira açúcar, etanol e energia."},
+  {"id": "porto", "nome": "Porto", "rota": "acucar", "texto": "Navios levam o açúcar para outros países."},
+  {"id": "industria", "nome": "Indústria de alimentos", "rota": "acucar", "texto": "O açúcar vira ingrediente de doces e bebidas."},
+  {"id": "mercado", "nome": "Mercado", "rota": "acucar", "texto": "O açúcar empacotado chega à prateleira."},
+  {"id": "base", "nome": "Base distribuidora", "rota": "etanol", "texto": "O anidro é misturado na gasolina."},
+  {"id": "posto", "nome": "Posto", "rota": "etanol", "texto": "Etanol na bomba e gasolina com 32% de etanol."},
+  {"id": "rede", "nome": "Subestação e linhas", "rota": "energia", "texto": "A energia do bagaço entra na rede."},
+  {"id": "casa", "nome": "Casas", "rota": "energia", "texto": "A luz que acende veio, em parte, da cana."}
+ ],
+ "volta": [
+  {"nome": "Torta de filtro", "texto": "O lodo da limpeza do caldo, com fósforo e matéria orgânica, volta ao canavial como adubo."},
+  {"nome": "Vinhaça", "texto": "O líquido que sobra da destilação tem potássio e é espalhado no canavial como adubo líquido, seguindo regras ambientais."},
+  {"nome": "Cinzas da caldeira", "texto": "O que sobra da queima do bagaço também pode voltar ao campo."},
+  {"nome": "Leveduras", "texto": "As leveduras que saem do processo viram ração para animais."}
+ ],
+ "quiz": [
+  {"pergunta": "Como o produtor de cana recebe pela cana que entrega à usina?", "opcoes": ["Só pelo peso do caminhão", "Pelo peso e pelo açúcar que a cana tem (ATR)", "Pelo tamanho dos colmos", "Pela cor da cana"], "correta": 1, "explicacao": "Uma sonda tira uma amostra da carga e o laboratório mede o ATR, os açúcares que a usina consegue aproveitar. Cana mais doce e limpa vale mais.", "componente": "balanca"},
+  {"pergunta": "Por que a usina não guarda grandes pilhas de cana?", "opcoes": ["Porque a cana cortada perde açúcar rapidamente", "Porque é proibido", "Porque a cana pega fogo sozinha", "Porque não cabe no pátio"], "correta": 0, "explicacao": "Depois do corte, a cana começa a gastar o próprio açúcar. Por isso a usina mói conforme os caminhões chegam, dia e noite.", "componente": "descarga"},
+  {"pergunta": "Para que serve o desfibrador?", "opcoes": ["Para pintar a cana", "Para abrir as células da cana e facilitar a saída do caldo", "Para pesar a cana", "Para secar o açúcar"], "correta": 1, "explicacao": "O desfibrador transforma a cana em fiapos. Com as células abertas, a moenda tira muito mais caldo.", "componente": "preparo"},
+  {"pergunta": "O que sai da moenda?", "opcoes": ["Açúcar e etanol", "Caldo e bagaço", "Vinhaça e torta", "Vapor e energia"], "correta": 1, "explicacao": "A moenda espreme a cana: sai o caldo doce e sobra o bagaço, a fibra, que vai para a caldeira.", "componente": "moenda"},
+  {"pergunta": "O que é a embebição?", "opcoes": ["Colocar água morna no bagaço para lavar o açúcar que ficou", "Molhar o canavial", "Lavar os caminhões", "Beber caldo de cana"], "correta": 0, "explicacao": "No último terno, a usina joga água a cerca de 70 °C no bagaço. Assim a moenda tira até 97% do açúcar da cana.", "componente": "moenda"},
+  {"pergunta": "Para onde vai a torta de filtro?", "opcoes": ["Para o lixo", "Para o canavial, como adubo", "Para a padaria", "Para o porto"], "correta": 1, "explicacao": "A torta de filtro tem fósforo e matéria orgânica e volta ao campo como adubo, principalmente no plantio.", "componente": "filtro"},
+  {"pergunta": "O que os evaporadores fazem com o caldo?", "opcoes": ["Congelam", "Tiram a maior parte da água e fazem um xarope", "Misturam com gasolina", "Separam o bagaço"], "correta": 1, "explicacao": "Os evaporadores fervem o caldo em fila e tiram água. O caldo vira um xarope grosso, pronto para cozinhar.", "componente": "evaporadores"},
+  {"pergunta": "O que a centrífuga separa?", "opcoes": ["O etanol da água", "Os cristais de açúcar do mel", "O bagaço do caldo", "A terra da cana"], "correta": 1, "explicacao": "O cesto gira muito rápido: o mel passa pela tela e os cristais de açúcar ficam presos.", "componente": "centrifugas"},
+  {"pergunta": "O que acontece com o mel que sobra da fábrica de açúcar?", "opcoes": ["É jogado fora", "Vai para a fermentação e vira etanol", "Vira tinta", "Vai para a caldeira"], "correta": 1, "explicacao": "O mel ainda tem açúcar. Ele é misturado ao caldo nas dornas e as leveduras o transformam em etanol.", "componente": "centrifugas"},
+  {"pergunta": "Quem transforma o açúcar em etanol nas dornas?", "opcoes": ["Bactérias do solo", "Leveduras, o mesmo fungo do pão", "O calor da caldeira", "As centrífugas"], "correta": 1, "explicacao": "As leveduras comem o açúcar e soltam etanol e gás carbônico. Depois são recuperadas e voltam a fermentar.", "componente": "dornas"},
+  {"pergunta": "Qual etanol vai misturado na gasolina?", "opcoes": ["O hidratado", "O anidro, quase sem água", "A vinhaça", "O mel"], "correta": 1, "explicacao": "O anidro tem pelo menos 99,3% de álcool em massa. O hidratado é o da bomba de etanol do posto.", "componente": "colunas"},
+  {"pergunta": "O que move a turbina que gera a eletricidade da usina?", "opcoes": ["O vento", "A água de um rio", "O vapor da caldeira que queima bagaço", "Painéis solares"], "correta": 2, "explicacao": "O bagaço queima na caldeira, a água vira vapor e o vapor gira a turbina e o gerador.", "componente": "turbogerador"},
+  {"pergunta": "O que é cogeração?", "opcoes": ["Gerar eletricidade e calor com o mesmo combustível", "Gerar energia com dois motores", "Plantar duas culturas juntas", "Vender açúcar e etanol"], "correta": 0, "explicacao": "Na usina, o vapor gera eletricidade na turbina e depois ainda aquece o caldo e os evaporadores.", "componente": "turbogerador"},
+  {"pergunta": "Quanto de etanol tem a gasolina vendida no Brasil desde agosto de 2026?", "opcoes": ["10%", "22%", "32%", "50%"], "correta": 2, "explicacao": "Desde 1º de agosto de 2026, a mistura obrigatória é de 32% de etanol anidro, a E32.", "componente": "tanques"},
+  {"pergunta": "A usina de cana fica em qual parte do agronegócio?", "opcoes": ["Antes da porteira", "Dentro da porteira", "Depois da porteira", "Fora do agronegócio"], "correta": 2, "explicacao": "A usina transforma o que sai da fazenda. Por isso fica depois da porteira, junto com o transporte, o comércio e o consumidor.", "componente": "controle"}
+ ],
+ "glossario": [
+  {"termo": "Agronegócio (agribusiness)", "definicao": "Tudo o que vai do fornecedor da fazenda até o consumidor. A palavra foi criada por John Davis e Ray Goldberg, da Universidade Harvard, em 1957."},
+  {"termo": "Depois da porteira", "definicao": "A parte do agronegócio que vem depois da fazenda: indústria, como a usina, transporte, comércio e consumidor."},
+  {"termo": "Usina", "definicao": "Indústria que transforma a cana em açúcar, etanol e energia elétrica."},
+  {"termo": "ATR", "definicao": "Açúcares totais recuperáveis: quanto açúcar da cana a usina consegue aproveitar, em kg por tonelada. É a base do pagamento ao produtor."},
+  {"termo": "Sonda", "definicao": "Tubo que fura a carga do caminhão e tira uma amostra de cana para o laboratório."},
+  {"termo": "Desfibrador", "definicao": "Máquina com martelos que desmancha a cana em fiapos para o caldo sair mais fácil."},
+  {"termo": "Terno de moenda", "definicao": "Conjunto de rolos que espreme a cana. A moenda tem de 4 a 7 ternos em fila."},
+  {"termo": "Embebição", "definicao": "Água morna jogada no bagaço para lavar o açúcar que ficou nele."},
+  {"termo": "Caldo", "definicao": "O líquido doce que sai da cana espremida."},
+  {"termo": "Bagaço", "definicao": "A fibra que sobra da cana espremida. Vira combustível da caldeira."},
+  {"termo": "Decantador", "definicao": "Tanque grande e calmo onde as impurezas do caldo afundam."},
+  {"termo": "Torta de filtro", "definicao": "O sólido que sobra da filtração do lodo do caldo. Volta ao canavial como adubo."},
+  {"termo": "Xarope", "definicao": "O caldo engrossado nos evaporadores, depois de perder a maior parte da água."},
+  {"termo": "Massa cozida", "definicao": "Mistura de cristais de açúcar e mel que sai dos cozedores."},
+  {"termo": "Mel (melaço)", "definicao": "O líquido que a centrífuga separa dos cristais. Ainda tem açúcar e vira etanol."},
+  {"termo": "Mosto", "definicao": "A mistura de caldo e mel que vai para a fermentação."},
+  {"termo": "Levedura", "definicao": "Fungo microscópico que come açúcar e solta álcool e gás carbônico."},
+  {"termo": "Dorna", "definicao": "Tanque onde acontece a fermentação."},
+  {"termo": "Vinho", "definicao": "O líquido com álcool que sai da fermentação, antes da destilação."},
+  {"termo": "Etanol hidratado", "definicao": "O etanol da bomba do posto, com um pouco de água."},
+  {"termo": "Etanol anidro", "definicao": "Etanol quase sem água, misturado na gasolina."},
+  {"termo": "Vinhaça", "definicao": "O líquido que sobra da destilação. Tem potássio e volta ao canavial como adubo."},
+  {"termo": "Cogeração", "definicao": "Produzir eletricidade e calor com o mesmo combustível, como o bagaço na usina."},
+  {"termo": "Bioeletricidade", "definicao": "Eletricidade gerada com biomassa, como o bagaço e a palha da cana."},
+  {"termo": "Mix de produção", "definicao": "Como a usina divide o açúcar da cana entre fazer açúcar e fazer etanol."},
+  {"termo": "E32", "definicao": "Gasolina com 32% de etanol anidro, obrigatória no Brasil desde 1º de agosto de 2026."},
+  {"termo": "Safra e entressafra", "definicao": "Safra é a época de colher e moer; no Centro-Sul, de abril a novembro. Na entressafra a usina para a moagem e faz manutenção."}
+ ],
+ "fatos": [
+  "Na safra 2025/26, as usinas do Centro-Sul moeram 611,15 milhões de toneladas de cana e mandaram 50,38% do açúcar da cana para o açúcar e 49,62% para o etanol (UNICA).",
+  "Na safra 2026/27, até setembro, as usinas do Centro-Sul inverteram o mix: 53,44% para o etanol (UNICA).",
+  "O Centro-Sul produziu 40,43 milhões de toneladas de açúcar e 33,72 bilhões de litros de etanol na safra 2025/26 (UNICA).",
+  "A Conab prevê 705,2 milhões de toneladas de cana no Brasil na safra 2026/27, 4,7% a mais que na anterior.",
+  "O Brasil exportou 33,8 milhões de toneladas de açúcar em 2025. A China foi a maior compradora (Secex, via MAPA).",
+  "Cerca de 69% do açúcar exportado pelo Brasil em 2025 saiu pelo porto de Santos (Secex, via MAPA).",
+  "As usinas de biomassa da cana somavam 12.758 MW instalados em junho de 2026, mais que a hidrelétrica de Belo Monte (UNICA).",
+  "A eletricidade que a cana entregou à rede em 2025 equivale a 28% da geração de Itaipu no mesmo ano (UNICA).",
+  "O Brasil tem 345 usinas de cana em atividade e mais de 750 mil empregos formais diretos no setor (UNICA, 2026).",
+  "Uma tonelada de cana deixa de 240 a 280 kg de bagaço, que vira o combustível da própria usina (Novacana)."
+ ],
+ "fontes": [
+  {"titulo": "UNICA: números finais da safra 2025/26 no Centro-Sul (Novacana, abr. 2026)", "url": "https://www.novacana.com/noticias/numeros-finais-safra-cana-de-acucar-2025-26-300426"},
+  {"titulo": "UNICA: atualização da safra 2026/27 até agosto (Novacana, out. 2026)", "url": "https://www.novacana.com/noticias/unica-atualizacao-da-safra-de-cana-de-acucar-2026-27-ate-agosto"},
+  {"titulo": "UNICA: moagem e mix no Centro-Sul até 1º/9/2026 (Estadão Conteúdo, via Compre Rural)", "url": "https://comprerural.com/cana-moagem-no-centro-sul-em-2026-27-avanca-181-ate-1o-9/"},
+  {"titulo": "Conab: 2º levantamento da safra de cana 2026/27 (Agência Gov, ago. 2026)", "url": "https://agenciagov.ebc.com.br/noticias/202608/nova-estimativa-de-cana-de-acucar-traz-producao-de-705-2-milhoes-de-toneladas-na-safra-2026-27"},
+  {"titulo": "Conab: Acompanhamento da safra brasileira de cana, v. 14, 2º levantamento 2026/27 (PDF)", "url": "https://www.novacana.com/pdf/20082026090826_Conab_-_2_levantamento_2026-27_NC.pdf"},
+  {"titulo": "Sistema FAEP / Consecana-PR: avaliação da qualidade da cana-de-açúcar (ATR)", "url": "https://www.sistemafaep.org.br/wp-content/uploads/2022/01/MODULO-2-Anexo-I-Avaliacao-da-Qualidade.pdf"},
+  {"titulo": "Embrapa Milho e Sorgo: Processamento agroindustrial (folder, 2012)", "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/937347/1/Processamentoagroindustrial.pdf"},
+  {"titulo": "Embrapa Milho e Sorgo: Sistema BRS1G, processamento industrial (2012), p. 92-106", "url": "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/939386/1/Thalytametas2012CNPMS92106.pdf"},
+  {"titulo": "Novacana: Como é feito o processamento da cana-de-açúcar nas usinas", "url": "https://www.novacana.com/noticias/como-e-feito-processamento-cana-de-acucar"},
+  {"titulo": "Novacana: Cogeração, como funciona a produção de energia elétrica", "url": "https://www.novacana.com/noticias/cogeracao-como-funciona-producao-energia-eletrica"},
+  {"titulo": "ANP: Resolução nº 907/2022, especificação do etanol anidro e hidratado (PDF)", "url": "https://www.novacana.com/pdf/23112022101102_anp-resolucao-907.pdf"},
+  {"titulo": "Boletim Energético FGV: vinhaça por litro de etanol", "url": "https://periodicos.fgv.br/bc/article/download/87168/81981/191771"},
+  {"titulo": "UNICA: Geração para a rede e capacidade instalada, bioeletricidade (jun. 2026)", "url": "https://unicadata.com.br/arquivos/pdfs/2026/06/2506fc226ce6aa875596e62ab14ff8ee.pdf"},
+  {"titulo": "MAPA / Secex: exportações brasileiras anuais de açúcar (nov. 2026)", "url": "https://www.gov.br/agricultura/pt-br/assuntos/sustentabilidade/agroenergia/arquivos-acucar-comercio-exterior-brasileiro/001EXPORTAESBRASILEIRASANUAISDEACAR_11112026.pdf"},
+  {"titulo": "MAPA / Secex: exportações de açúcar por país, 2025", "url": "https://www.gov.br/agricultura/pt-br/assuntos/sustentabilidade/agroenergia/arquivos-acucar-comercio-exterior-brasileiro/003EXPORTAESBRASILEIRASDEACARPORPAS2025_07012026.pdf"},
+  {"titulo": "MAPA / Secex: exportações de açúcar por local de embarque, 2025", "url": "https://www.gov.br/agricultura/pt-br/assuntos/sustentabilidade/agroenergia/arquivos-acucar-comercio-exterior-brasileiro/004EXPORTAESBRASILEIRASDEACARPORLOCALDEEMBARQUE2025_07012026.pdf"},
+  {"titulo": "Agência Gov: gasolina com 32% de etanol (E32) vale desde 1º de agosto de 2026", "url": "https://agenciagov.ebc.com.br/noticias/202607/resolucao-que-institui-o-e32-e-publicada-e-nova-mistura-passa-a-valer-neste-sabado"},
+  {"titulo": "Jornal de Brasília (Folhapress): frota flex, dados do Sindipeças (jul. 2026)", "url": "https://jornaldebrasilia.com.br/noticias/economia/avaliacao-para-aumento-do-teor-de-etanol-na-gasolina-nao-incluiu-teste-de-durabilidade/"},
+  {"titulo": "ANP: Anuário Estatístico 2026, seção 3 (postos e bases de distribuição)", "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2026/secao-3/secao-3_2025.docx"},
+  {"titulo": "Novacana: inauguração do etanolduto em SP, Logum (jul. 2023)", "url": "https://www.novacana.com/noticias/inauguracao-etanolduto-sp-logum-logistica-busca-maior-competitividade-140723"},
+  {"titulo": "UNICA: setor sucroenergético em números (jun. 2026)", "url": "https://unicadata.com.br/arquivos/pdfs/2026/06/04814737154479f3137799c9e85fcb85.pdf"},
+  {"titulo": "Davis, J. H.; Goldberg, R. A. A concept of agribusiness. Boston: Harvard University, 1957 (resenha na Cambridge University Press)", "url": "https://www.cambridge.org/core/product/E7A861C980874F8D2B0A9838DDD71462"},
+  {"titulo": "Batalha, M. O. (coord.). Gestão agroindustrial. São Paulo: Atlas", "url": ""},
+  {"titulo": "Araújo, M. J. Fundamentos de agronegócios. 5. ed. São Paulo: Atlas, 2018", "url": ""},
+  {"titulo": "Revista Coopercitrus n. 432 (out. 2022): entrevista com José Luiz Tejon", "url": "https://coopercitrus.com.br/wp-content/uploads/2022/11/revista_coopercitrus_432-outubro-2022_MOBILE.pdf"}
+ ]
+}
