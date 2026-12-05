@@ -116,7 +116,7 @@ py -3 -m http.server 8792 --bind 127.0.0.1
 | `img/` | ilustrações; os prompts estão em `img/_prompts.json` |
 | `sons/` | efeitos, laços da usina e da moenda, narração |
 | `ferramentas/` | geradores de imagens, sons e narração, e empacotador |
-| `docs/` | pesquisa de fontes e auditoria |
+| `docs/` | pesquisa de fontes, auditoria da página e auditoria de aprendizagem |
 
 ## Como citar
 
