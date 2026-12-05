@@ -115,6 +115,26 @@ Até lá, vale manter o aviso de `auditoria.md`: não houve teste com alunos.
 4. M2 e M4: guia do professor e questão motriz. É só texto.
 5. B1 a B3.
 
+## Correções feitas (05/12/2026)
+
+Todos os itens foram corrigidos e testados no Chrome (servidor local, tela larga e quadro de 390 px).
+
+| Item | O que mudou |
+|---|---|
+| A1 | O painel não diz mais "Hoje rende mais". Ele mostra quanto 1 t de cana vale em açúcar e em etanol, e o aluno compara. A ajuda do mix vai da instrução (3 primeiras horas da fase 2) à pergunta ("qual paga mais agora?") e some na fase 3. A ajuda da moenda é instrução na fase 1 e só consequência depois; a da caldeira é instrução na fase 3 e só consequência no modo livre. |
+| A2 | O turno tem 3 fases de 12 horas de usina (3 minutos reais cada). A fase 1 libera só a moenda, com o mix fixo e a caldeira automática. A fase 2 libera o mix e a fase 3, a caldeira. As alavancas presas aparecem apagadas, com cadeado e aviso no leitor de tela. Os preços sobem e descem em ondas, para o mix virar de lado pelo menos uma vez por fase. |
+| A3 | Cada fase abre com objetivo e fecha com resultado e uma pergunta para pensar. O fim do turno mostra cana perdida, horas de fila, acerto do mix, falta de vapor e energia, mais duas perguntas para responder por escrito. Depois vem o modo livre, sem dicas e sem fim. |
+| A4 | A ordem das perguntas e das opções é sorteada. "Jogar de novo" começa pelas erradas. Saíram 6 perguntas de "o que é" e entraram 4 de situação (moenda sobrecarregada, mix pelo preço, pilha de bagaço, energia na seca) e 2 da cadeia (porto de Santos, base distribuidora). Continuam 15 perguntas. |
+| M1 | Três palpites antes de começar, uma pergunta por vez, sem nota. No quiz, a explicação lembra o que o aluno marcou no palpite. |
+| M2 | `docs/guia-do-professor.md`: questão motriz, roteiro de 50 minutos, perguntas de discussão, entrega e revisão uma semana depois. O guia tem link no rodapé da página e no README. |
+| M3 | Relatório do operador, com turno, quiz, perguntas erradas e respostas escritas. Ele aparece num campo de texto para copiar, porque o iframe do itch pode bloquear a área de transferência. |
+| M4 | A questão motriz fica no topo e volta no fim do quiz, com campo para resposta. |
+| B1 | O quiz guarda as erradas no navegador. Quem volta depois de 20 horas ou mais recebe "Bem-vindo de volta" e a opção de começar pelas erradas. |
+| B2 | O passo 6 do passeio abre a Sala de controle, e o passo 7 sai dela. |
+| B3 | O botão "Esconder texto" no passeio deixa só a narração. Com o som desligado, o texto sempre aparece. |
+
+Continua valendo o limite da primeira auditoria: não houve teste com alunos.
+
 ## Problemas da skill encontrados nesta auditoria
 
 Os problemas abaixo são da skill, não da usina. Ficam registrados para a próxima versão de `skills-aprendizagem`:
@@ -125,3 +145,5 @@ Os problemas abaixo são da skill, não da usina. Ficam registrados para a próx
 4. **Falta ajuda que se retira (*fading*) em simulações.** O padrão "Do aprendiz ao mestre" fala de retirar o apoio, mas só em projetos de grupo.
 5. **Os princípios de Mayer aparecem só de passagem** (Carvalho ch01). Redundância e coerência pesam em qualquer página com narração.
 6. **Falta ponte com `jogos-serios-e-educacao`** (kayquer/skills-gamedev), a skill que trata de jogo educativo.
+
+Os seis itens foram corrigidos na versão 1.1.0 da skill, de 05/12/2026: `audit.md` novo, três padrões novos, tabela de Mayer e a seção "Quando usar outra skill".

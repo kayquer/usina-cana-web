@@ -2,7 +2,7 @@
 
 **Maquete 3D interativa de uma usina de cana-de-açúcar para estudantes de 10 a 16 anos: como a cana vira açúcar, etanol e energia elétrica, como a usina decide entre açúcar e etanol, e como esses produtos chegam até o consumidor, a parte do agronegócio chamada de depois da porteira.**
 
-**Jogue no navegador, de graça:** https://kkyqr.itch.io/usina-cana · **Código:** https://github.com/kayquer/usina-cana-web · **Atualizado em:** 3 de dezembro de 2026
+**Jogue no navegador, de graça:** https://kkyqr.itch.io/usina-cana · **Código:** https://github.com/kayquer/usina-cana-web · **Atualizado em:** 5 de dezembro de 2026 · **Para professores:** [guia de aula](docs/guia-do-professor.md)
 
 A **Usina de cana em 3D** é a segunda página da série *Cana-de-açúcar em 3D*. A primeira, a [Colhedora de cana em 3D](https://kkyqr.itch.io/colhedora-cana), mostra o que acontece antes e dentro da porteira. Esta começa quando o caminhão de cana chega à balança da usina.
 
@@ -32,14 +32,19 @@ O **bagaço** queima na caldeira, o vapor gira a turbina e o gerador e depois aq
   - **Raio-X dos fluxos:** prédios e máquinas ficam transparentes e os canos acendem.
   - **Sala de controle:** um painel com alavancas e mostradores.
 - **Sala de controle:**
-  - alavancas da moenda, do mix entre açúcar e etanol e da caldeira;
+  - um turno em 3 fases, cada uma com objetivo: a moenda, depois o mix entre açúcar e etanol, depois a caldeira;
+  - a ajuda diminui a cada fase, da instrução à pergunta e depois a nada, e o fim do turno traz o resumo e duas perguntas para responder por escrito;
+  - modo livre, com todas as alavancas e sem dicas, depois do turno;
   - mostradores de espera no pátio, moenda, pressão da caldeira, energia vendida e pilha de bagaço;
   - fila de caminhões no pátio;
-  - preços de mentirinha que mudam a cada hora do jogo;
+  - preços de mentirinha que mudam a cada hora do jogo, com o valor de uma tonelada de cana em açúcar e em etanol;
   - placar de cana moída, perdas, açúcar, etanol, energia e receita.
 - **Planta vista de cima** com o caminho de cada produto e as 12 etapas.
 - **Mapa da logística** com 8 destinos e a cadeia em três rotas, com imagens, números com fonte e profissões.
-- **Passeio narrado** com legendas, quiz de 15 perguntas com medalhas, glossário de 27 termos, fatos e 25 fontes.
+- **Três palpites** antes de começar, sem nota, que voltam no quiz.
+- **Passeio narrado** com legendas (dá para esconder o texto e só ouvir), glossário de 27 termos, fatos e 25 fontes.
+- **Quiz de 15 perguntas** com medalhas: ordem e opções sorteadas, 4 perguntas de situação, recomeço pelas erradas e um convite para refazer quem volta dias depois.
+- **Relatório do operador** com o resultado do turno, o quiz e as respostas escritas, para copiar e entregar ao professor.
 - **Tela cheia** com a tecla F.
 
 ## Números da usina e do setor
@@ -116,7 +121,7 @@ py -3 -m http.server 8792 --bind 127.0.0.1
 | `img/` | ilustrações; os prompts estão em `img/_prompts.json` |
 | `sons/` | efeitos, laços da usina e da moenda, narração |
 | `ferramentas/` | geradores de imagens, sons e narração, e empacotador |
-| `docs/` | pesquisa de fontes, auditoria da página e auditoria de aprendizagem |
+| `docs/` | pesquisa de fontes, auditoria da página, auditoria de aprendizagem e guia do professor |
 
 ## Como citar
 

@@ -8,7 +8,7 @@
 <meta property="og:description" content="Gire, desmonte e opere uma usina de cana em 3D. Veja como a cana vira açúcar, etanol e energia e como eles chegam até você: o agronegócio depois da porteira.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Da usina de cana e açúcar até você: como a cana vira açúcar, etanol e energia em 3D","inLanguage":"pt-BR","learningResourceType":["simulação interativa","modelo 3D"],"educationalLevel":"Ensino fundamental II e ensino médio","typicalAgeRange":"10-16","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kayque Rotondo","sameAs":["https://github.com/kayquer","https://kkyqr.itch.io"]},"datePublished":"2026-12-03","dateModified":"2026-12-03","url":"https://kkyqr.itch.io/usina-cana","sameAs":["https://github.com/kayquer/usina-cana-web"],"isPartOf":{"@type":"CreativeWorkSeries","name":"Cana-de-açúcar em 3D"},"about":["usina de cana-de-açúcar","fabricação de açúcar","produção de etanol","cogeração e bioeletricidade","logística do açúcar e do etanol","agronegócio","depois da porteira"],"teaches":["como a usina transforma a cana em açúcar, etanol e energia elétrica","como a usina decide a divisão entre açúcar e etanol","como açúcar, etanol e energia chegam ao consumidor","o segmento depois da porteira do agronegócio"],"citation":["DAVIS, J. H.; GOLDBERG, R. A. A concept of agribusiness. Boston: Harvard University, 1957.","BATALHA, M. O. (coord.). Gestão agroindustrial. São Paulo: Atlas.","ARAÚJO, M. J. Fundamentos de agronegócios. 5. ed. São Paulo: Atlas, 2018."]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Da usina de cana e açúcar até você: como a cana vira açúcar, etanol e energia em 3D","inLanguage":"pt-BR","learningResourceType":["simulação interativa","modelo 3D"],"educationalLevel":"Ensino fundamental II e ensino médio","typicalAgeRange":"10-16","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kayque Rotondo","sameAs":["https://github.com/kayquer","https://kkyqr.itch.io"]},"datePublished":"2026-12-03","dateModified":"2026-12-05","url":"https://kkyqr.itch.io/usina-cana","sameAs":["https://github.com/kayquer/usina-cana-web"],"isPartOf":{"@type":"CreativeWorkSeries","name":"Cana-de-açúcar em 3D"},"about":["usina de cana-de-açúcar","fabricação de açúcar","produção de etanol","cogeração e bioeletricidade","logística do açúcar e do etanol","agronegócio","depois da porteira"],"teaches":["como a usina transforma a cana em açúcar, etanol e energia elétrica","como a usina decide a divisão entre açúcar e etanol","como açúcar, etanol e energia chegam ao consumidor","o segmento depois da porteira do agronegócio"],"citation":["DAVIS, J. H.; GOLDBERG, R. A. A concept of agribusiness. Boston: Harvard University, 1957.","BATALHA, M. O. (coord.). Gestão agroindustrial. São Paulo: Atlas.","ARAÚJO, M. J. Fundamentos de agronegócios. 5. ed. São Paulo: Atlas, 2018."]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -233,6 +233,32 @@ footer a{color:var(--cana)}
 .precos .seta-s{color:#2f9e52}.precos .seta-d{color:#dd4f35}
 .precos .comp{background:#fff3d6;border-radius:999px;padding:2px 10px;color:#7a4300}
 .hud-painel.ctl{grid-template-columns:repeat(3,minmax(0,1fr));width:min(420px,calc(100% - 24px))}
+/* ---- aprendizagem: fases, palpite, relatório ---- */
+.fase{grid-column:1/-1;background:#e8f3e6;border-radius:10px;padding:6px 10px;font:700 12px/1.35 Nunito,sans-serif;color:#13241a}
+.fase b{display:block;font:600 15px Fredoka,sans-serif}
+.alavanca.trava{opacity:.32;cursor:not-allowed}
+.alavanca.trava small::after{content:" 🔒"}
+.ctl-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:min(480px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:#fff;color:#13241a;border-radius:20px;padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.35);pointer-events:auto;font-family:Nunito,sans-serif}
+.ctl-card h3{margin:2px 0 8px;font:600 22px Fredoka,sans-serif}
+.ctl-card p{margin:6px 0}
+.ctl-card ul{margin:6px 0;padding-left:20px}
+.ctl-card textarea,.reflexao textarea{width:100%;min-height:64px;font:600 15px Nunito,sans-serif;border:2px solid var(--linha);border-radius:12px;padding:8px 10px;resize:vertical;box-sizing:border-box}
+.ctl-card label,.reflexao label{display:block;font-weight:800;margin-top:10px}
+.ctl-card .acoes-card{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ctl-card textarea{background:#fff;color:#13241a;border-color:#b9c4bc}
+.ctl-card .btn{background:#fff;color:#13241a;border-color:#13241a}.ctl-card .btn:hover{background:#e8f3e6}
+.ctl-card .btn.prim{background:#f08c00;border-color:#f08c00;color:#1a1205}
+.ctl-card .peq{color:#4b5a50}
+.motriz{margin:10px 0 0;background:var(--cana2);border-left:6px solid var(--lar);border-radius:12px;padding:10px 14px;max-width:72ch}
+.palpite{margin-top:14px;background:var(--painel);border:1px solid var(--linha);border-radius:18px;padding:12px 16px}
+.palpite summary{cursor:pointer;font:600 18px Fredoka,sans-serif;color:var(--cana);min-height:32px;display:flex;align-items:center}
+.palpite ol{margin:8px 0 0;padding-left:22px;display:grid;gap:12px}
+.palpite .ops{margin-top:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.palpite .ops button{min-height:40px;padding:8px 12px;font-size:15px}
+.palpite .ops button[aria-pressed=true]{border-color:var(--lar);background:color-mix(in srgb,var(--lar) 14%,var(--bg))}
+.reflexao{margin-top:14px}
+.nota-palpite{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.tour.sem-texto #tourP{display:none}
 @media(max-width:760px){.hud-painel.ctl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 
@@ -241,6 +267,7 @@ footer a{color:var(--cana)}
   <div>
    <h1>Da usina de cana e açúcar até você</h1>
    <p>Gire, desmonte e opere uma usina de cana em 3D. Veja como a cana vira açúcar, etanol e energia elétrica e como eles chegam até a sua casa: o agronegócio depois da porteira.</p>
+   <p class="motriz"><b>Pergunta da visita:</b> como o açúcar do seu bolo, o etanol do carro e a luz da sua casa saem da mesma cana? Guarde a pergunta: ela volta no fim do quiz.</p>
   </div>
   <div class="acoes">
    <button class="btn-tour" id="tourBtn">▶ Passeio com o narrador</button>
@@ -251,10 +278,13 @@ footer a{color:var(--cana)}
 <div class="tour" id="tour" hidden role="dialog" aria-live="polite" aria-label="Passeio guiado">
  <img id="tourImg" alt="" hidden>
  <div class="tour-txt"><span class="peq" id="tourN"></span><h3 id="tourT"></h3><p id="tourP"></p></div>
- <div class="tour-nav"><button class="btn" id="tourSair">Sair</button><button class="btn" id="tourVolta">Voltar</button><button class="btn prim" id="tourProx">Próximo</button></div>
+ <div class="tour-nav"><button class="btn" id="tourTexto" aria-pressed="true">Esconder texto</button><button class="btn" id="tourSair">Sair</button><button class="btn" id="tourVolta">Voltar</button><button class="btn prim" id="tourProx">Próximo</button></div>
 </div>
 
 <section class="band" style="padding-top:8px">
+ <div class="wrap"><details class="palpite" id="palpite"><summary>Antes de começar: três palpites rápidos</summary>
+  <p class="peq" style="margin:4px 0 0">Não vale nota e não precisa acertar. Chutar antes de estudar ajuda a lembrar depois. As respostas aparecem no quiz, no fim da página.</p>
+  <ol id="palpiteLista"></ol><p class="peq" id="palpiteOk" role="status" style="margin:8px 0 0"></p></details></div>
  <div class="wrap palco">
   <div class="vis" id="vis">
    <canvas id="cv" role="img" aria-label="Maquete 3D de uma usina de cana-de-açúcar. Use a lista de partes ao lado para escolher uma parte pelo teclado."></canvas>
@@ -275,6 +305,7 @@ footer a{color:var(--cana)}
    </div>
    <div class="hud" id="hud" hidden>
     <div class="hud-painel ctl" role="group" aria-label="Produção da usina">
+     <div class="fase" id="hFase" aria-live="polite"></div>
      <div><small>Relógio</small><b id="hRel">Dia 1, 06:00</b></div>
      <div><small>Cana moída</small><b id="hMo">0 t</b></div>
      <div><small>Cana perdida</small><b id="hPe">0 t</b></div>
@@ -283,9 +314,10 @@ footer a{color:var(--cana)}
      <div><small>Energia vendida</small><b id="hEn">0 MWh</b></div>
      <div class="hud-tb"><small>Receita (R$ de mentirinha)</small><b id="hRe">R$ 0</b></div>
      <div class="precos" id="hPr"></div>
-     <p class="hud-ajuda">Arraste as alavancas: ritmo da moenda, divisão entre açúcar e etanol e queima de bagaço na caldeira. Teclas: W/S moenda, A/D mix, Q/E caldeira. F: tela cheia.</p>
+     <p class="hud-ajuda">Arraste as alavancas. Teclas: W/S moenda, A/D mix, Q/E caldeira. F: tela cheia.</p>
      <button class="btn" id="hRec">Recomeçar o turno</button>
     </div>
+    <div class="ctl-card" id="hCard" role="dialog" aria-live="polite" hidden></div>
     <div class="console" role="group" aria-label="Painel da sala de controle">
      <p class="console-msg" id="hMsg" role="status"></p>
      <div class="console-corpo">
@@ -433,6 +465,7 @@ footer a{color:var(--cana)}
  <div class="wrap">
   <h3>De onde vêm as informações</h3>
   <p class="peq" style="margin:6px 0 0">Maquete 3D genérica, sem marca, montada a partir de descrições públicas do processo industrial da cana. Os números são de fontes públicas, listadas abaixo, e mudam de usina para usina. A Sala de controle usa um modelo simplificado, com preços de mentirinha, para ensinar como as decisões se ligam, não para operar uma usina.</p>
+  <p class="peq" style="margin:6px 0 0"><b>Para professores:</b> um roteiro de aula de 50 minutos, perguntas de discussão e uma revisão para a semana seguinte estão no <a href="https://github.com/kayquer/usina-cana-web/blob/master/docs/guia-do-professor.md" target="_blank" rel="noopener">guia do professor</a>.</p>
   <ul id="fontes"></ul>
   <p class="peq">Também nesta série: <a href="https://kkyqr.itch.io/colhedora-cana">Colhedora de cana em 3D</a>, com o que acontece antes e dentro da porteira.</p>
  </div>
@@ -708,45 +741,99 @@ function alavanca(id,o){
  const mc=svg.querySelector('.mc');let seg=null;
  const set=v=>{mc.setAttribute('transform',`translate(0 ${y(v).toFixed(1)})`);box.setAttribute('aria-valuenow',Math.round(v));box.setAttribute('aria-valuetext',o.txt?o.txt(v):String(Math.round(v)));};
  const mover=e=>{const r=svg.getBoundingClientRect();const py=(e.clientY-r.top)/r.height*110;const v=Math.min(max,Math.max(min,max-(py-14)/82*(max-min)));o.mudou(v);};
- box.addEventListener('pointerdown',e=>{e.preventDefault();seg=e.pointerId;try{box.setPointerCapture(e.pointerId);}catch(_){}mover(e);});
+ box.addEventListener('pointerdown',e=>{e.preventDefault();if(box.classList.contains('trava'))return;seg=e.pointerId;try{box.setPointerCapture(e.pointerId);}catch(_){}mover(e);});
  box.addEventListener('pointermove',e=>{if(seg===e.pointerId)mover(e);});
  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>box.addEventListener(ev,e=>{if(seg===e.pointerId)seg=null;}));
- return{set};
+ const nome=box.getAttribute('aria-label');
+ return{set,travar(b,porque){box.classList.toggle('trava',b);box.setAttribute('aria-disabled',b);box.setAttribute('aria-label',b?`${nome} (${porque})`:nome);if(b)seg=null;}};
 }
 
 // ---------- Sala de controle: moenda, mix e caldeira (modelo simplificado, preços de mentirinha) ----------
+// Turno em 3 fases: cada fase libera uma alavanca nova; a ajuda some aos poucos (instrução → pergunta → nada).
 const Ctl=(()=>{
  const ATR=137.79,F_AC=1.0495,F_ET=1.6913; // UNICA 2025/26 (Centro-Sul); fatores Consecana
+ const H_FASE=12,ESCALA=15; // 12 horas de usina por fase; 1 s real = 4 min de usina
+ const FASES=[
+  {t:'Fase 1 de 3 · A moenda',obj:'Mantenha a espera no pátio abaixo de 8 horas, sem passar da faixa verde da moenda.',
+   intro:'Os caminhões chegam o dia todo, e a cana cortada não pode esperar. Nesta fase você comanda só a <b>moenda</b>. O mix fica meio a meio e a caldeira se ajusta sozinha.'},
+  {t:'Fase 2 de 3 · O mix',obj:'Compare quanto o açúcar e o etanol pagam por tonelada de cana e puxe o mix para o lado que paga mais.',
+   intro:'Agora é noite, e à noite chegam mais caminhões. A alavanca do <b>mix</b> está liberada: ela decide quanto do açúcar da cana vira açúcar e quanto vira etanol. Os preços mudam a cada hora.'},
+  {t:'Fase 3 de 3 · A caldeira',obj:'Queime bagaço suficiente para ter vapor, sem acabar com a pilha. A sobra de vapor vira energia vendida.',
+   intro:'Dia 2. A <b>caldeira</b> agora é com você. O bagaço queimado vira vapor para a fábrica, e o vapor que sobra gira a turbina e vira energia vendida. Se queimar demais, a pilha acaba.'}];
+ const LIBERA=[['mo'],['mo','mix'],['mo','mix','cal']];
+ const estat=()=>({mo:0,perda:0,hFila:0,hVapor:0,hMix:0,hMixCerto:0,en:0,re:0});
  let ativo=false,s;
- const novo=()=>({h:6,dia:1,fila:390,pilha:1800,r:0,alvoMo:550,mix:0.5,cal:0.55,acc:0,mo:0,perda:0,ac:0,et:0,en:0,re:0,pa:2600,pe:4100,ultH:6,vapor:0,pres:0,mw:0,fator:1,chegada:600,esp:0});
+ const novo=()=>({h:6,dia:1,t:0,fase:0,pausa:true,livre:false,card:'intro',fila:390,pilha:1800,r:0,alvoMo:550,mix:0.5,cal:0.55,acc:0,mo:0,perda:0,ac:0,et:0,en:0,re:0,pa:2600,pe:4100,ultH:6,vapor:0,pres:0,mw:0,fator:1,chegada:600,esp:0,est:[estat(),estat(),estat()]});
  s=novo();
  const G={esp:mostrador('gEsp',{min:0,max:24,passo:4,nome:'ESPERA NO PÁTIO',un:'horas',dig:true,faixas:[[0,8,'#2f9e52'],[8,16,'#f1c232'],[16,24,'#dd4f35']]}),
   mo:mostrador('gMo',{min:0,max:900,passo:150,rot:v=>v%300?'':v,nome:'MOENDA',un:'t de cana por hora',dig:true,alvo:true,faixas:[[450,760,'#2f9e52'],[760,900,'#dd4f35']]}),
   pr:mostrador('gPr',{min:0,max:100,passo:20,nome:'CALDEIRA',un:'bar',dig:true,faixas:[[0,50,'#dd4f35'],[60,72,'#2f9e52']]}),
   mw:mostrador('gMw',{min:0,max:40,passo:10,nome:'ENERGIA VENDIDA',un:'MW'}),
   bag:mostrador('gBag',{min:0,max:4000,passo:1000,rot:false,nome:'PILHA DE BAGAÇO',un:'t',marcas:[[150,'0'],[3850,'4 mil']],faixas:[[0,300,'#dd4f35']]})};
- const L={mo:alavanca('alMo',{min:0,max:900,marcas:[[900,'900'],[450,'450'],[0,'0']],verde:[450,760],txt:v=>Math.round(v)+' t por hora',mudou:v=>{s.alvoMo=v;}}),
-  mix:alavanca('alMix',{min:35,max:65,marcas:[[65,'Aç'],[50,'½'],[35,'Et']],cor:'#f2c12e',txt:v=>Math.round(v)+'% para o açúcar',mudou:v=>{s.mix=v/100;}}),
-  cal:alavanca('alCal',{min:0,max:100,marcas:[[100,'100'],[50,'50'],[0,'0']],cor:'#dd4f35',txt:v=>Math.round(v)+'% de queima',mudou:v=>{s.cal=v/100;}})};
+ const solto=k=>s.livre||LIBERA[s.fase].includes(k);
+ const L={mo:alavanca('alMo',{min:0,max:900,marcas:[[900,'900'],[450,'450'],[0,'0']],verde:[450,760],txt:v=>Math.round(v)+' t por hora',mudou:v=>{if(solto('mo'))s.alvoMo=v;}}),
+  mix:alavanca('alMix',{min:35,max:65,marcas:[[65,'Aç'],[50,'½'],[35,'Et']],cor:'#f2c12e',txt:v=>Math.round(v)+'% para o açúcar',mudou:v=>{if(solto('mix'))s.mix=v/100;}}),
+  cal:alavanca('alCal',{min:0,max:100,marcas:[[100,'100'],[50,'50'],[0,'0']],cor:'#dd4f35',txt:v=>Math.round(v)+'% de queima',mudou:v=>{if(solto('cal'))s.cal=v/100;}})};
+ function travas(){L.mix.travar(!solto('mix'),'libera na fase 2');L.cal.travar(!solto('cal'),'libera na fase 3');L.mo.travar(false);}
  const tecla={};
  const MAPA={KeyW:'mo+',KeyS:'mo-',ArrowUp:'mo+',ArrowDown:'mo-',KeyA:'mix+',KeyD:'mix-',KeyQ:'cal-',KeyE:'cal+'};
  const naTela=()=>{const r=vis.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;};
- addEventListener('keydown',e=>{const k=MAPA[e.code];if(!ativo||!k||e.altKey||e.ctrlKey||e.metaKey||!naTela()||e.target.closest?.('input,textarea,select,.tour'))return;e.preventDefault();tecla[k]=true;});
+ addEventListener('keydown',e=>{const k=MAPA[e.code];if(!ativo||s.pausa||!k||e.altKey||e.ctrlKey||e.metaKey||!naTela()||e.target.closest?.('input,textarea,select,button,.tour'))return;e.preventDefault();tecla[k]=true;});
  addEventListener('keyup',e=>{const k=MAPA[e.code];if(k)tecla[k]=false;});
  let msgAnt='',hudT=0,fila0=-1;
- function entrar(){ativo=true;$('#hud').hidden=false;vis.classList.add('dirigindo');selecionar(null,false);camInicial();hud();}
+ // valor de uma tonelada de cana em cada produto (R$ de mentirinha)
+ const valores=()=>{const a=ATR*s.pa/F_AC/1000,e=ATR*s.pe/F_ET/1000;return{a,e,melhor:a>=e?'açúcar':'etanol',dif:Math.abs(a-e)/Math.min(a,e)*100};};
+ const somaEst=()=>s.est.reduce((t,e)=>{Object.keys(t).forEach(k=>t[k]+=e[k]);return t;},estat());
+ const pct=(a,b)=>b>0?Math.round(a/b*100):null;
+ function linhasEst(e,quais){const L2=[];
+  if(quais.includes('mo'))L2.push(`Cana moída: <b>${nr(e.mo,0)} t</b>. Cana perdida: <b>${nr(e.perda,0)} t</b> (${nr(e.mo?e.perda/e.mo*100:0,1)}%).`,`Horas com espera acima de 8 horas: <b>${nr(e.hFila,1)}</b>.`);
+  if(quais.includes('mix')){const p=pct(e.hMixCerto,e.hMix);L2.push(p===null?'Os preços ficaram parecidos: o mix quase não fez diferença.':`Nas horas em que um produto pagava bem mais, o mix ficou do lado certo em <b>${p}%</b> do tempo.`);}
+  if(quais.includes('cal'))L2.push(`Horas com falta de vapor: <b>${nr(e.hVapor,1)}</b>. Energia vendida: <b>${nr(e.en,0)} MWh</b>.`);
+  return'<ul>'+L2.map(x=>`<li>${x}</li>`).join('')+'</ul>';}
+ const PERG=[['fila','Quando a fila cresceu, o que você fez e o que aconteceu?'],['guarda','Por que a usina não guarda cana no pátio?']];
+ function card(tipo){
+  const c=$('#hCard');s.card=tipo;s.pausa=!!tipo;if(!tipo){c.hidden=true;c.innerHTML='';return;}
+  let h='';const f=FASES[s.fase];
+  if(tipo==='intro'){const e0=s.est[s.fase-1];
+   const pensar=[e0&&(e0.hFila>0.5?'A fila passou de 8 horas. O que fez a fila crescer, e o que você mudou para ela andar?':'Nenhuma carga esperou demais. A moenda ficou na faixa verde o tempo todo?'),
+    e0&&(e0.hMix>0&&e0.hMixCerto/e0.hMix<0.6?'O mix ficou muitas horas do lado que pagava menos. Em que valor você olhou para decidir?':'Olhe os dois valores por tonelada de cana: foi fácil ver qual pagava mais?')][s.fase-1];
+   h=s.fase?`<span class="peq">Fase ${s.fase} concluída</span><h3>Como foi a fase ${s.fase}</h3>${linhasEst(e0,LIBERA[s.fase-1])}<p><b>Pense:</b> ${esc(pensar)}</p><h3 style="font-size:19px;margin-top:14px">${esc(f.t)}</h3>`:`<span class="peq">${esc(f.t)}</span><h3>Seu turno na sala de controle</h3>`;
+   h+=`<p>${f.intro}</p><p><b>Objetivo:</b> ${esc(f.obj)}</p><div class="acoes-card"><button class="btn prim" data-a="ir">Começar a fase ${s.fase+1}</button></div>`;}
+  else if(tipo==='fim'){const e=somaEst();
+   h=`<span class="peq">Fim do turno</span><h3>Como foi o seu turno?</h3>${linhasEst(e,['mo','mix','cal'])}<p>Receita (R$ de mentirinha): <b>R$ ${nr(e.re/1000,0)} mil</b>.</p>`+
+    PERG.map(([k,p])=>`<label for="rf_${k}">${esc(p)}</label><textarea id="rf_${k}" data-k="${k}">${esc(Rel.txt[k]||'')}</textarea>`).join('')+
+    `<div class="acoes-card"><button class="btn prim" data-a="copiar">Copiar relatório do operador</button><button class="btn" data-a="livre">Modo livre</button><button class="btn" data-a="rec">Recomeçar o turno</button></div><div data-saida></div>`;}
+  c.innerHTML=h;c.hidden=false;
+  c.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{Rel.txt[t.dataset.k]=t.value;Rel.salvar();});
+  c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{Som.tocar('clique',0.5);const a=b.dataset.a;
+   if(a==='ir'){card(null);travas();hud();}
+   else if(a==='livre'){s.livre=true;card(null);travas();hud();}
+   else if(a==='rec'){reiniciar();}
+   else if(a==='copiar')Rel.copiar(b,c.querySelector('[data-saida]'));});
+  const foco=c.querySelector('[data-a]');if(foco&&ativo&&$("#tour").hidden)foco.focus({preventScroll:true});
+ }
+ function fimFase(){
+  if(s.fase<2){s.fase++;card('intro');}
+  else{const e=somaEst();Rel.turno={mo:e.mo,perda:e.perda,hFila:e.hFila,mix:pct(e.hMixCerto,e.hMix),hVapor:e.hVapor,en:e.en,re:e.re};Rel.salvar();card('fim');}
+  Som.tocar('medalha',0.5);
+ }
+ function reiniciar(){s=novo();fila0=-1;travas();card('intro');hud();}
+ function entrar(){ativo=true;$('#hud').hidden=false;vis.classList.add('dirigindo');selecionar(null,false);camInicial();travas();if(s.card)card(s.card);hud();}
  function sair(){ativo=false;$('#hud').hidden=true;vis.classList.remove('dirigindo');Object.keys(tecla).forEach(k=>tecla[k]=false);Som.procNivel(0);filaCam.mostrar(3);}
  function passo(dt){
   if(!ativo)return 1;
-  if(tecla['mo+'])s.alvoMo=Math.min(900,s.alvoMo+260*dt);if(tecla['mo-'])s.alvoMo=Math.max(0,s.alvoMo-260*dt);
-  if(tecla['mix+'])s.mix=Math.min(0.65,s.mix+0.12*dt);if(tecla['mix-'])s.mix=Math.max(0.35,s.mix-0.12*dt);
-  if(tecla['cal+'])s.cal=Math.min(1,s.cal+0.4*dt);if(tecla['cal-'])s.cal=Math.max(0,s.cal-0.4*dt);
-  const dh=dt/30; // 1 s real = 2 min de usina
-  s.h+=dh;if(s.h>=24){s.h-=24;s.dia++;}
+  if(s.pausa){Som.procNivel(0);return 0.15;}
+  if(solto('mo')){if(tecla['mo+'])s.alvoMo=Math.min(900,s.alvoMo+260*dt);if(tecla['mo-'])s.alvoMo=Math.max(0,s.alvoMo-260*dt);}
+  if(solto('mix')){if(tecla['mix+'])s.mix=Math.min(0.65,s.mix+0.12*dt);if(tecla['mix-'])s.mix=Math.max(0.35,s.mix-0.12*dt);}
+  if(solto('cal')){if(tecla['cal+'])s.cal=Math.min(1,s.cal+0.4*dt);if(tecla['cal-'])s.cal=Math.max(0,s.cal-0.4*dt);}
+  const dh=dt/ESCALA;
+  s.h+=dh;s.t+=dh;if(s.h>=24){s.h-=24;s.dia++;}
   // caminhões chegam o dia todo, mais à noite (frota que colhe no fresco); cada carga ~65 t
   s.chegada=600+120*Math.sin(2*Math.PI*(s.h-20)/24);s.acc+=s.chegada*dh;while(s.acc>=65){s.acc-=65;s.fila+=65;}
   const mo=s.fila>1?s.alvoMo:Math.min(s.alvoMo,s.chegada);s.r+=(mo-s.r)*Math.min(1,dt*0.9);
   s.fila=Math.max(0,s.fila-s.r*dh);s.esp=s.fila/Math.max(s.r,60);
+  if(!solto('mix'))s.mix=0.5;
+  if(!solto('cal'))s.cal=Math.min(1,0.227*s.r/230*1.06); // caldeira automática: vapor na medida
   const perdaFila=s.esp>8?Math.min(0.25,(s.esp-8)*0.012):0,sobre=Math.max(0,s.r-760)/140*0.06;
   // caldeira: o bagaço da moenda alimenta a queima; a pilha guarda a sobra
   const gerado=0.26*s.r;let queima=s.cal*230;if(s.pilha<=0)queima=Math.min(queima,gerado);s.pilha=Math.min(5000,Math.max(0,s.pilha+(gerado-queima)*dh));
@@ -754,35 +841,50 @@ const Ctl=(()=>{
   s.pres+=((s.r<5&&queima<1?0:66*Math.min(1.05,Math.max(0.35,s.vapor/prec)))-s.pres)*Math.min(1,dt*0.8);
   s.mw=Math.max(0,s.vapor-prec*s.fator)*0.11+s.r*s.fator*0.012;
   const atr=ATR*(1-perdaFila)*(1-sobre)*s.fator;const ac=s.r*atr*s.mix/F_AC/1000,et=s.r*atr*(1-s.mix)/F_ET/1000;
-  s.mo+=s.r*dh;s.perda+=s.r*dh*(perdaFila+sobre+(1-s.fator)*0.5);s.ac+=ac*dh;s.et+=et*dh;s.en+=s.mw*dh;
-  s.re+=(ac*s.pa+et*s.pe+s.mw*300)*dh;
-  if(Math.floor(s.h)!==Math.floor(s.ultH)){s.ultH=s.h;const r=()=>(Math.random()-0.5)*0.035;s.pa*=1+r()+(2600-s.pa)/2600*0.05;s.pe*=1+r()+(4100-s.pe)/4100*0.05;}
+  const perdaH=s.r*(perdaFila+sobre+(1-s.fator)*0.5),re=ac*s.pa+et*s.pe+s.mw*300;
+  s.mo+=s.r*dh;s.perda+=perdaH*dh;s.ac+=ac*dh;s.et+=et*dh;s.en+=s.mw*dh;s.re+=re*dh;
+  if(!s.livre){const e=s.est[s.fase],v=valores();e.mo+=s.r*dh;e.perda+=perdaH*dh;e.en+=s.mw*dh;e.re+=re*dh;if(s.esp>8)e.hFila+=dh;if(s.fator<0.93&&s.r>=5)e.hVapor+=dh;
+   if(solto('mix')&&v.dif>=4){e.hMix+=dh;if(v.melhor==='açúcar'?s.mix>=0.55:s.mix<=0.45)e.hMixCerto+=dh;}}
+  // preços: sobem e descem em ondas (açúcar e etanol em sentidos opostos), com um pouco de sorte a cada hora
+  if(Math.floor(s.h)!==Math.floor(s.ultH)){s.ultH=s.h;const r=()=>(Math.random()-0.5)*0.02,w=Math.sin(2*Math.PI*(s.t-3)/14);
+   s.pa+=(2600*(1+0.07*w)-s.pa)*0.4+s.pa*r();s.pe+=(4100*(1-0.07*w)-s.pe)*0.4+s.pe*r();}
   const nc=Math.min(12,Math.round(s.fila/65));if(nc!==fila0){fila0=nc;filaCam.mostrar(nc);}
   Som.procNivel(Math.min(1,s.r/900));
   hudT-=dt;if(hudT<=0){hudT=0.12;hud();}
+  if(!s.livre&&s.t>=(s.fase+1)*H_FASE){hud();fimFase();}
   return Math.max(0.05,s.r/600);
+ }
+ // nível de ajuda: 'ordem' na fase em que a alavanca aparece, 'fato' depois (só a consequência), nada no modo livre para o mix
+ const ajuda=k=>{if(s.livre)return'fato';const f0={mo:0,mix:1,cal:2}[k];return s.fase===f0?'ordem':'fato';};
+ function mensagem(v){
+  const A=ajuda('mo')==='ordem',C=ajuda('cal')==='ordem';
+  if(s.esp>16)return A?'A fila está enorme: tem cana esperando mais de 16 horas e perdendo açúcar. Acelere a moenda!':'Tem cana esperando mais de 16 horas: ela está perdendo muito açúcar.';
+  if(s.esp>8)return A?'Cana esperando mais de 8 horas no pátio. Acelere a moenda.':'Cana esperando mais de 8 horas no pátio: ela começa a perder açúcar.';
+  if(s.r>760)return A?'Moenda sobrecarregada: o bagaço sai com açúcar dentro. Reduza um pouco.':'Moenda acima da faixa verde: o bagaço sai com açúcar dentro.';
+  if(s.fator<0.93&&s.r>=5)return C?'Falta vapor: evaporadores e destilaria desaceleram. Queime mais bagaço na caldeira.':'Falta vapor: evaporadores e destilaria desaceleram.';
+  if(s.pilha<300&&s.cal*230>0.26*s.r)return C?'A pilha de bagaço está acabando. Diminua a queima.':'A pilha de bagaço está acabando.';
+  if(s.fila<1&&s.alvoMo>s.chegada+40)return A?'O pátio esvaziou: a moenda espera os caminhões. Dá para baixar o ritmo.':'O pátio esvaziou: a moenda está esperando caminhões.';
+  if(!s.livre&&s.fase===1&&v.dif>=4&&(v.melhor==='açúcar'?s.mix<0.55:s.mix>0.45))
+   return s.t-H_FASE<3?`Agora o ${v.melhor} paga mais por tonelada de cana. Puxe o mix para o lado do ${v.melhor}.`:'Os preços mudaram. Compare os dois valores por tonelada de cana: qual paga mais agora?';
+  return s.livre?'Modo livre: sem dicas. Observe os mostradores e decida.':FASES[s.fase].obj;
  }
  function hud(){
   const hh=Math.floor(s.h),mm=Math.floor((s.h-hh)*60);$('#hRel').textContent=`Dia ${s.dia}, ${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
   $('#hMo').textContent=nr(s.mo,0)+' t';$('#hPe').textContent=nr(s.perda,0)+' t';$('#hAc').textContent=nr(s.ac,0)+' t';$('#hEt').textContent=nr(s.et,0)+' m³';$('#hEn').textContent=nr(s.en,0)+' MWh';
   $('#hRe').textContent='R$ '+nr(s.re/1000,0)+' mil';
-  const va=s.pa/F_AC,ve=s.pe/F_ET,melhor=va>=ve?'açúcar':'etanol',dif=Math.abs(va-ve)/Math.min(va,ve)*100;
-  $('#hPr').innerHTML=`<span>Açúcar <b>R$ ${nr(s.pa,0)}/t</b></span><span>Etanol <b>R$ ${nr(s.pe,0)}/m³</b></span><span class="comp">Hoje rende mais: ${melhor}${dif>=1?` (+${nr(dif,0)}%)`:''}</span>`;
+  const v=valores(),falta=Math.max(0,(s.fase+1)*H_FASE-s.t);
+  const fz=s.livre?'<b>Modo livre</b>Todas as alavancas, sem dicas e sem fim.':`<b>${esc(FASES[s.fase].t)}</b>Faltam ${Math.floor(falta)}h${String(Math.floor((falta%1)*60)).padStart(2,'0')} de usina nesta fase.`;
+  if($('#hFase').innerHTML!==fz)$('#hFase').innerHTML=fz;
+  $('#hPr').innerHTML=`<span>Açúcar <b>R$ ${nr(s.pa,0)}/t</b></span><span>Etanol <b>R$ ${nr(s.pe,0)}/m³</b></span><span class="comp">1 t de cana em açúcar: <b>R$ ${nr(v.a,0)}</b> · em etanol: <b>R$ ${nr(v.e,0)}</b>${solto('mix')?'':' (o mix libera na fase 2)'}</span>`;
   G.esp?.por(Math.min(24,s.esp));G.esp?.dig(nr(Math.min(99,s.esp),1)+' h');G.mo?.por(s.r);G.mo?.alvo(s.alvoMo);G.mo?.dig(String(Math.round(s.r)));
   G.pr?.por(s.pres);G.pr?.dig(String(Math.round(s.pres)));G.mw?.por(s.mw);G.bag?.por(s.pilha);
   L.mo.set(s.alvoMo);L.mix.set(s.mix*100);L.cal.set(s.cal*100);
-  let m;const ganhaAc=va>=ve;
-  if(s.esp>16)m='A fila está enorme: tem cana esperando mais de 16 horas e perdendo açúcar. Acelere a moenda!';
-  else if(s.esp>8)m='Cana esperando mais de 8 horas no pátio. Acelere a moenda.';
-  else if(s.r>760)m='Moenda sobrecarregada: o bagaço sai com açúcar dentro. Reduza um pouco.';
-  else if(s.fator<0.93)m='Falta vapor: evaporadores e destilaria desaceleram. Queime mais bagaço na caldeira.';
-  else if(s.pilha<300&&s.cal*230>0.26*s.r)m='A pilha de bagaço está acabando. Diminua a queima.';
-  else if(s.fila<1&&s.alvoMo>s.chegada+40)m='O pátio esvaziou: a moenda espera os caminhões. Dá para baixar o ritmo.';
-  else if(dif>=4&&(ganhaAc?s.mix<0.6:s.mix>0.4))m=`Hoje o ${melhor} rende mais. Puxe a alavanca do mix para o lado do ${melhor}.`;
-  else m='Usina em ordem: a fila anda, a caldeira tem vapor e o mix segue o preço. Observe a energia vendida.';
+  const m=s.pausa?'':mensagem(v);
   if(m!==msgAnt){$('#hMsg').textContent=m;msgAnt=m;}
  }
- $('#hRec').onclick=()=>{s=novo();fila0=-1;hud();Som.tocar('clique',0.5);};
+ $('#hRec').onclick=()=>{reiniciar();Som.tocar('clique',0.5);};
+ travas();
+ if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ctl={get s(){return s;},hud}; // só para teste local
  return{entrar,sair,passo,get ativo(){return ativo;}};
 })();
 
@@ -878,19 +980,80 @@ function montarConteudo(){
  montarMapa(mostrarElo);mostrarElo('porto');window.__mostrarElo=mostrarElo;
  $('#volta').innerHTML=(C.volta||[]).map(v=>`<div><b>${esc(v.nome)}</b><p>${esc(v.texto)}</p></div>`).join('');
  $('#fontes').innerHTML=(C.fontes||[]).map(f=>`<li>${/^https?:\/\//.test(f.url||'')?`<a href="${esc(f.url)}">${esc(f.titulo)}</a>`:esc(f.titulo)}</li>`).join('');
- quiz(0);
+ abrirQuiz();montarPalpite();
 }
-const resp=[];
-function quiz(i){
- const Q=C.quiz||[];const box=$('#qbox');if(!Q.length){box.innerHTML='<p>Quiz indisponível.</p>';return;}
- if(i>=Q.length){const ok=resp.filter(Boolean).length;const md=ok>=Q.length*0.9?['ouro','Mestre da usina']:ok>=Q.length*0.6?['prata','Operador da moenda']:['bronze','Aprendiz da usina'];Som.tocar('medalha',0.7);
-  box.innerHTML=`<div class="medalha"><img src="img/medalha_${md[0]}.webp" alt="" width="120" height="120" onerror="this.remove()"><div><span class="peq">Sua medalha</span><h3>${md[1]}</h3><p style="margin:4px 0 0">Você acertou ${ok} de ${Q.length}.</p></div></div><p style="margin:10px 0 0">${ok===Q.length?'Gabaritou! Agora você conhece a usina por dentro.':ok>=Q.length*0.6?'Mandou bem. Reveja no modelo 3D as máquinas das perguntas que errou.':'Que tal seguir as doze etapas da usina e tentar de novo?'}</p><div class="placar">${resp.map(r=>`<i class="${r?'ok':'x'}"></i>`).join('')}</div><button class="btn" id="qre" style="margin-top:14px">Jogar de novo</button>`;$('#qre').onclick=()=>{resp.length=0;quiz(0);};return;}
- const q=Q[i];
- box.innerHTML=`<span class="peq">Pergunta ${i+1} de ${Q.length}</span><p class="pg">${esc(q.pergunta)}</p><div class="ops">${q.opcoes.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb"></p><div class="placar">${Q.map((_,k)=>`<i class="${resp[k]===true?'ok':resp[k]===false?'x':''}"></i>`).join('')}</div>`;
- box.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>{if(box.dataset.feito==='1')return;box.dataset.feito='1';const k=+b.dataset.k,ok=k===q.correta;resp[i]=ok;Som.init();Som.tocar(ok?'acerto':'erro',0.6);
+// ---------- relatório do operador (turno, quiz e respostas escritas; fica no navegador) ----------
+const Rel={turno:null,quiz:null,txt:{},
+ carregar(){try{const j=JSON.parse(localStorage.getItem('usina_rel')||'{}');this.turno=j.turno||null;this.quiz=j.quiz||null;this.txt=j.txt||{};}catch(e){}},
+ salvar(){try{localStorage.setItem('usina_rel',JSON.stringify({turno:this.turno,quiz:this.quiz,txt:this.txt}));}catch(e){}},
+ texto(){const L=['Relatório do operador da usina','Da usina de cana e açúcar até você (kkyqr.itch.io/usina-cana)','Data: '+new Date().toLocaleDateString('pt-BR'),''];
+  const t=this.turno;
+  if(t){L.push('Sala de controle (turno de 3 fases)',`- Cana moída: ${nr(t.mo,0)} t; cana perdida: ${nr(t.perda,0)} t (${nr(t.mo?t.perda/t.mo*100:0,1)}%)`,`- Horas com espera acima de 8 horas: ${nr(t.hFila,1)}`,
+   t.mix===null?'- Mix: os preços ficaram parecidos':`- Mix do lado que pagava mais: ${t.mix}% do tempo`,`- Horas com falta de vapor: ${nr(t.hVapor,1)}`,`- Energia vendida: ${nr(t.en,0)} MWh; receita de mentirinha: R$ ${nr(t.re/1000,0)} mil`,'');}
+  else L.push('Sala de controle: turno ainda não terminado.','');
+  const P=[['fila','Quando a fila cresceu, o que você fez e o que aconteceu?'],['guarda','Por que a usina não guarda cana no pátio?'],['motriz','Como o açúcar do seu bolo, o etanol do carro e a luz da sua casa saem da mesma cana?']];
+  P.forEach(([k,p])=>{if(this.txt[k]?.trim())L.push(p,this.txt[k].trim(),'');});
+  const q=this.quiz;
+  if(q){L.push(`Quiz: ${q.ok} de ${q.n} (medalha ${q.medalha})`);if(q.erradas?.length)L.push('Para rever:',...q.erradas.map(x=>'- '+x));}
+  return L.join('\n');},
+ // o texto sempre aparece num campo (o iframe do itch pode bloquear a área de transferência); a cópia é um bônus
+ copiar(btn,saida){const t=this.texto();
+  if(saida){saida.innerHTML='<label>Seu relatório (dá para copiar, imprimir ou mandar para o professor):</label><textarea readonly rows="9"></textarea>';const ta=saida.querySelector('textarea');ta.value=t;ta.focus();ta.select();}
+  const v=btn.dataset.v||(btn.dataset.v=btn.textContent);
+  const avisa=m=>{btn.textContent=m;setTimeout(()=>btn.textContent=v,2200);};
+  try{const p=navigator.clipboard?.writeText(t);if(p)Promise.race([p.then(()=>true),new Promise(r=>setTimeout(()=>r(false),1500))]).then(ok=>avisa(ok?'Copiado!':'Selecione e copie')).catch(()=>avisa('Selecione e copie'));else avisa('Selecione e copie');}catch(e){avisa('Selecione e copie');}}};
+Rel.carregar();
+
+// ---------- palpites antes de começar (pré-teste sem nota) ----------
+const lerJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'')||d;}catch(e){return d;}};
+const gravarJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+function montarPalpite(){
+ const P=(C.quiz||[]).filter(q=>q.palpite);if(!P.length){$('#palpite').hidden=true;return;}
+ const pal=lerJ('usina_palpite',{}),feito=()=>P.every(q=>q.id in pal);
+ // uma pergunta por vez enquanto falta palpite; depois, as três juntas para quem quiser mudar
+ const pinta=(foco)=>{const tudo=feito(),mostrar=tudo?P:[P.find(q=>!(q.id in pal))];const n=P.filter(q=>q.id in pal).length;
+  $('#palpite').querySelector('summary').textContent=tudo?'Seus três palpites estão guardados (ver ou mudar)':'Antes de começar: três palpites rápidos';
+  $('#palpiteLista').innerHTML=mostrar.map(q=>`<li value="${P.indexOf(q)+1}"><span>${esc(q.pergunta)}</span><div class="ops" data-id="${esc(q.id)}">${q.opcoes.map((o,k)=>`<button data-k="${k}" aria-pressed="${pal[q.id]===k}">${esc(o)}</button>`).join('')}</div></li>`).join('');
+  $('#palpiteOk').textContent=tudo?'Palpites guardados. Agora explore a usina: as respostas estão no 3D, nas etapas e na cadeia, e voltam no quiz.':`Palpite ${n+1} de ${P.length}.`;
+  $('#palpiteLista').querySelectorAll('.ops button').forEach(b=>b.onclick=()=>{const id=b.parentNode.dataset.id;const era=feito();pal[id]=+b.dataset.k;gravarJ('usina_palpite',pal);Som.init();Som.tocar('clique',0.4);pinta(!era);if(!era&&feito())setTimeout(()=>{$('#palpite').open=false;},2500);});
+  if(foco)$('#palpiteLista button')?.focus({preventScroll:true});};
+ $('#palpite').open=!feito();pinta(false);
+}
+
+// ---------- quiz: ordem sorteada, opções sorteadas, recomeça pelas erradas, retorno dias depois ----------
+const embaralhar=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const QZ={ordem:[],i:0,resp:[],opc:{}};
+function iniciarQuiz(primeiro=[]){const Q=C.quiz||[];const ids=Q.map((_,k)=>k);
+ QZ.ordem=[...embaralhar(primeiro),...embaralhar(ids.filter(k=>!primeiro.includes(k)))];QZ.i=0;QZ.resp=[];QZ.opc={};quiz();}
+function abrirQuiz(){
+ const Q=C.quiz||[],box=$('#qbox');if(!Q.length){box.innerHTML='<p>Quiz indisponível.</p>';return;}
+ const ult=lerJ('usina_quiz',null),horas=ult?.ts?(Date.now()-ult.ts)/36e5:0;
+ if(!ult||horas<20){iniciarQuiz();return;}
+ const dias=Math.max(1,Math.round(horas/24)),err=(ult.erradas||[]).map(id=>Q.findIndex(q=>q.id===id)).filter(k=>k>=0);
+ box.innerHTML=`<span class="peq">Bem-vindo de volta</span><p class="pg">Faz ${dias} ${dias>1?'dias':'dia'} que você fez o quiz${err.length?` e errou ${err.length} ${err.length>1?'perguntas':'pergunta'}`:''}.</p><p>Responda sem olhar nada antes. Lembrar depois de alguns dias é o que faz a memória durar.</p><div class="acoes-card" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${err.length?`<button class="btn prim" id="qErr">Começar pelas que errei</button>`:''}<button class="btn" id="qTudo">Quiz completo</button></div>`;
+ if(err.length)$('#qErr').onclick=()=>iniciarQuiz(err);$('#qTudo').onclick=()=>iniciarQuiz();
+}
+function quiz(){
+ const Q=C.quiz||[],box=$('#qbox'),n=QZ.ordem.length;
+ if(QZ.i>=n){const ok=QZ.resp.filter(Boolean).length;const md=ok>=n*0.9?['ouro','Mestre da usina']:ok>=n*0.6?['prata','Operador da moenda']:['bronze','Aprendiz da usina'];Som.tocar('medalha',0.7);
+  const errK=QZ.ordem.filter((_,j)=>!QZ.resp[j]);
+  gravarJ('usina_quiz',{ts:Date.now(),erradas:errK.map(k=>Q[k].id),ok,n});
+  Rel.quiz={ok,n,medalha:`${md[0]}, ${md[1]}`,erradas:errK.map(k=>Q[k].pergunta)};Rel.salvar();
+  box.innerHTML=`<div class="medalha"><img src="img/medalha_${md[0]}.webp" alt="" width="120" height="120" onerror="this.remove()"><div><span class="peq">Sua medalha</span><h3>${md[1]}</h3><p style="margin:4px 0 0">Você acertou ${ok} de ${n}.</p></div></div>`+
+   `<p style="margin:10px 0 0">${ok===n?'Gabaritou! Volte daqui a alguns dias e tente de novo sem olhar: é isso que mostra se ficou.':ok>=n*0.6?'Mandou bem. Reveja no modelo 3D as máquinas das perguntas que errou.':'Que tal seguir as doze etapas da usina e tentar de novo?'}</p><div class="placar">${QZ.resp.map(r=>`<i class="${r?'ok':'x'}"></i>`).join('')}</div>`+
+   `<div class="reflexao"><label for="rf_motriz">Lembra da pergunta da visita? Responda com as suas palavras: como o açúcar do seu bolo, o etanol do carro e a luz da sua casa saem da mesma cana?</label><textarea id="rf_motriz">${esc(Rel.txt.motriz||'')}</textarea></div>`+
+   `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn prim" id="qRel">Copiar meu relatório</button><button class="btn" id="qre">${errK.length?'Jogar de novo, começando pelas que errei':'Jogar de novo'}</button></div><div id="qSaida"></div>`;
+  $('#rf_motriz').oninput=e=>{Rel.txt.motriz=e.target.value;Rel.salvar();};
+  $('#qRel').onclick=()=>Rel.copiar($('#qRel'),$('#qSaida'));$('#qre').onclick=()=>iniciarQuiz(errK);return;}
+ const k=QZ.ordem[QZ.i],q=Q[k];const perm=QZ.opc[k]||(QZ.opc[k]=embaralhar(q.opcoes.map((_,j)=>j)));
+ box.innerHTML=`<span class="peq">Pergunta ${QZ.i+1} de ${n}${q.tipo==='situacao'?' · situação':''}</span><p class="pg">${esc(q.pergunta)}</p><div class="ops">${perm.map(j=>`<button data-k="${j}">${esc(q.opcoes[j])}</button>`).join('')}</div><p class="fb" id="fb"></p><div class="placar">${QZ.ordem.map((_,j)=>`<i class="${QZ.resp[j]===true?'ok':QZ.resp[j]===false?'x':''}"></i>`).join('')}</div>`;
+ box.dataset.feito='0';
+ box.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>{if(box.dataset.feito==='1')return;box.dataset.feito='1';const j=+b.dataset.k,ok=j===q.correta;QZ.resp[QZ.i]=ok;Som.init();Som.tocar(ok?'acerto':'erro',0.6);
   box.querySelectorAll('.ops button').forEach(x=>{if(+x.dataset.k===q.correta)x.classList.add('certa');else if(x===b)x.classList.add('errada');});
-  $('#fb').innerHTML=`<b>${ok?'Isso mesmo!':'Quase.'}</b> ${esc(q.explicacao)} ${q.componente&&M?.comps[q.componente]?`<button class="btn" id="qver" style="margin-top:8px">Ver no modelo</button>`:''} <button class="btn" id="qprox" style="margin-top:8px">Próxima</button>`;
-  $('#qprox').onclick=()=>{box.dataset.feito='0';quiz(i+1);};const v=$('#qver');if(v)v.onclick=()=>{if(st.modo==='ctl')modo('trab');selecionar(q.componente);vis.scrollIntoView({behavior:reduz?'auto':'smooth',block:'center'});};});
+  const pal=q.palpite?lerJ('usina_palpite',{})[q.id]:undefined;
+  const notaPal=pal===undefined?'':`<span class="nota-palpite">No palpite do começo, você marcou: “${esc(q.opcoes[pal])}”${pal===q.correta?' e acertou.':'.'}</span>`;
+  $('#fb').innerHTML=`<b>${ok?'Isso mesmo!':'Quase.'}</b> ${esc(q.explicacao)}${notaPal} ${q.componente&&M?.comps[q.componente]?`<button class="btn" id="qver" style="margin-top:8px">Ver no modelo</button>`:''} <button class="btn" id="qprox" style="margin-top:8px">Próxima</button>`;
+  $('#qprox').onclick=()=>{QZ.i++;quiz();};const v=$('#qver');if(v)v.onclick=()=>{if(st.modo==='ctl')modo('trab');selecionar(q.componente);vis.scrollIntoView({behavior:reduz?'auto':'smooth',block:'center'});};});
 }
 
 // ---------- som ----------
@@ -913,7 +1076,7 @@ try{Som.ligado=localStorage.getItem('usina_som')!=='0';}catch(e){}
 const ICO_SOM='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const ICO_MUDO='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function pintarSom(){const b=$('#somBtn');b.setAttribute('aria-pressed',Som.ligado);b.setAttribute('aria-label',Som.ligado?'Desligar o som':'Ligar o som');b.innerHTML=Som.ligado?ICO_SOM:ICO_MUDO;}
-pintarSom();$('#somBtn').onclick=()=>{Som.init();Som.alternar();};
+pintarSom();$('#somBtn').onclick=()=>{Som.init();Som.alternar();pintarTexto();};
 const acordar=()=>{Som.init();if(Som.ctx?.state==='suspended')Som.ctx.resume();Som.motorLigar(st.modo==='ctl'||st.modo==='trab'&&st.play);};
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,acordar,{once:true,capture:true}));
 ['mTrab','mExp','mRx','mCtl'].forEach((b,i)=>$('#'+b).addEventListener('click',()=>{Som.init();Som.tocar(['modo_trabalhar','modo_explodir','modo_raiox','modo_trabalhar'][i],0.7);Som.motorLigar(i===3||i===0&&st.play);}));
@@ -928,15 +1091,15 @@ const PASSOS=[
  {alvo:'.modos',t:'Desmonte a usina',acao:()=>modo('exp')},
  {alvo:'#ficha',t:'A ficha de cada máquina',acao:()=>selecionar('moenda')},
  {alvo:'.modos',t:'Raio-X dos fluxos',acao:()=>{selecionar(null,false);modo('rx');}},
- {alvo:'.modos',t:'Sala de controle',acao:()=>modo('trab')},
- {alvo:'#caminho',t:'Doze etapas'},
+ {alvo:'.modos',t:'Sala de controle',acao:()=>modo('ctl')},
+ {alvo:'#caminho',t:'Doze etapas',acao:()=>{if(st.modo==='ctl')modo('trab');}},
  {alvo:'#cadeia',t:'Da usina até você'},
  {alvo:'#quiz',t:'Hora do desafio'}];
 let FALAS=[];let passo=-1;
 function irPasso(i){
  document.querySelectorAll('.tour-alvo').forEach(e=>e.classList.remove('tour-alvo'));Som.calar();
  if(i<0||i>=PASSOS.length){const aberto=passo>=0;passo=-1;$('#tour').hidden=true;if(aberto)$('#tourBtn').focus();try{localStorage.setItem('usina_tour','1');}catch(e){}return;}
- passo=i;const p=PASSOS[i];$('#tour').hidden=false;$('#tourN').textContent=`Passo ${i+1} de ${PASSOS.length}`;$('#tourT').textContent=p.t;$('#tourP').textContent=FALAS[i]||'';
+ passo=i;const p=PASSOS[i];$('#tour').hidden=false;pintarTexto();$('#tourN').textContent=`Passo ${i+1} de ${PASSOS.length}`;$('#tourT').textContent=p.t;$('#tourP').textContent=FALAS[i]||'';
  const im=$('#tourImg');im.hidden=!p.img;if(p.img){im.src=p.img;im.onerror=()=>{im.hidden=true;};}
  $('#tourVolta').disabled=i===0;$('#tourProx').textContent=i===PASSOS.length-1?'Concluir':'Próximo';
  const a=$(p.alvo);if(a){a.classList.add('tour-alvo');a.scrollIntoView({behavior:reduz?'auto':'smooth',block:'center'});}
@@ -944,6 +1107,10 @@ function irPasso(i){
 }
 try{if(!localStorage.getItem('usina_tour'))$('#tourBtn').classList.add('pulsa');}catch(e){}
 $('#tourBtn').onclick=()=>{Som.init();Som.ctx?.resume?.();irPasso(0);};
+let semTexto=false;try{semTexto=localStorage.getItem('usina_tour_texto')==='0';}catch(e){}
+// narração e texto iguais na tela: quem ouve pode esconder o texto (redundância, Mayer); sem som, o texto sempre aparece
+function pintarTexto(){const esc2=semTexto&&Som.ligado;$('#tour').classList.toggle('sem-texto',esc2);const b=$('#tourTexto');b.setAttribute('aria-pressed',!esc2);b.textContent=esc2?'Mostrar texto':'Esconder texto';b.hidden=!Som.ligado;}
+$('#tourTexto').onclick=()=>{semTexto=!semTexto;try{localStorage.setItem('usina_tour_texto',semTexto?'0':'1');}catch(e){}pintarTexto();};
 $('#tourProx').onclick=()=>irPasso(passo+1);$('#tourVolta').onclick=()=>irPasso(passo-1);$('#tourSair').onclick=()=>irPasso(-1);
 addEventListener('keydown',e=>{if(passo<0)return;if(e.key==='Escape')irPasso(-1);if(e.key==='ArrowRight')irPasso(passo+1);if(e.key==='ArrowLeft')irPasso(passo-1);});
 
